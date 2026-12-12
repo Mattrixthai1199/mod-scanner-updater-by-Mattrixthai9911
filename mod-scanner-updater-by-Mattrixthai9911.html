@@ -1,0 +1,2761 @@
+<!doctype html>
+<html lang="th">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#0b1118">
+        <title>
+            mod-scanner-updater-by-Mattrixthai9911
+        </title>
+        <meta name="description" content="Mod scanner and updater for Minecraft Java by Mattrixthai9911.">
+        <meta property="og:title" content="mod-scanner-updater-by-Mattrixthai9911">
+        <meta property="og:description" content="Scan installed Minecraft JARs and find available CurseForge updates.">
+        <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1118;
+      --panel: #121b26;
+      --panel-2: #172331;
+      --line: #293849;
+      --text: #eef5fb;
+      --muted: #a1b1c0;
+      --green: #a5f36b;
+      --green-dark: #203b22;
+      --blue: #8bc9ff;
+      --red: #ffb4b4;
+      --red-bg: #451e25;
+      --amber: #ffd78a;
+      --radius: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 90% -10%, rgba(99, 177, 119, .16), transparent 34rem),
+        radial-gradient(ellipse at -10% 22%, rgba(76, 151, 220, .10), transparent 28rem), var(--bg);
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; }
+    button, select, input[type="password"], input[type="text"] { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(900px, 100%); margin: 0 auto; padding: 24px 16px calc(36px + env(safe-area-inset-bottom)); }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 2px 0 20px; }
+    .brand { display:flex; align-items:center; gap:11px; min-width: 0; }
+    .brand-mark { width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(145deg,#c0ff88,#73cf6b); color:#102014; box-shadow:0 8px 24px #81e66b20; flex-shrink:0; }
+    .brand-mark svg { width:25px; height:25px; }
+    .brand-copy { min-width:0; }
+    .brand-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .16em; min-width:0; font-weight:850; letter-spacing:.015em; font-size:1.02rem; line-height:1.2; }
+    .brand-prefix { color:#d8e5ef; font-size:.74em; letter-spacing:.025em; overflow-wrap:anywhere; }
+    .brand-owner { display:inline-block; color:var(--green); text-shadow:0 0 15px #a5f36b3a; transform-origin:center; will-change:transform,opacity; animation:owner-breathe 3.6s ease-in-out infinite, owner-glow 2.8s ease-in-out infinite; }
+    .brand-sub { color:var(--muted); font-size:.77rem; margin-top:3px; }
+    .local-pill { border:1px solid var(--line); color:#c8d4df; border-radius:999px; padding:6px 10px; font-size:.74rem; white-space:nowrap; }
+    .hero { padding: 14px 2px 24px; }
+    .eyebrow { color:var(--green); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; font-weight:800; }
+    h1 { margin:8px 0 9px; font-size:clamp(2rem, 8vw, 3.35rem); line-height:1.03; letter-spacing:-.055em; font-weight:900; }
+    h1 span { color:var(--green); }
+    .hero p { margin:0; max-width:620px; color:#b3c0cd; font-size:.97rem; }
+    .steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 20px; }
+    .step { display:flex; align-items:center; gap:9px; border:1px solid #263442; background:#101923c9; padding:10px 11px; border-radius:14px; min-width:0; }
+    .step-num { display:grid; place-items:center; width:26px; height:26px; border-radius:9px; color:var(--green); background:#253728; font-size:.8rem; font-weight:850; flex-shrink:0; }
+    .step span:last-child { font-size:.77rem; color:#cad5df; font-weight:700; }
+    .panel { border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(160deg,rgba(22,33,46,.98),rgba(16,24,34,.98)); padding:19px; box-shadow:0 16px 40px #00000014; margin-bottom:16px; }
+    .section-heading { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; }
+    .section-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:#253728; color:var(--green); flex-shrink:0; }
+    .section-icon svg { width:19px; height:19px; }
+    h2 { font-size:1.06rem; line-height:1.25; margin:1px 0 4px; letter-spacing:-.015em; }
+    .section-desc { color:var(--muted); font-size:.83rem; margin:0; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .field { min-width:0; }
+    .field.full { grid-column:1 / -1; }
+    label { display:block; font-size:.82rem; font-weight:750; color:#dce7f0; margin:0 0 7px; }
+    .label-note { color:#8294a4; font-weight:500; font-size:.75rem; }
+    .control-wrap { position:relative; }
+    select, input[type="password"], input[type="text"], input[type="url"] {
+      display:block; width:100%; min-height:48px; border:1px solid #344658; border-radius:13px; background:#0d151e; color:var(--text); padding:11px 13px; outline:none;
+    }
+    select { appearance:auto; -webkit-appearance:menulist; padding-right:10px; }
+    select:focus, input:focus-visible { border-color:#8bdc6c; box-shadow:0 0 0 3px #a5f36b1b; }
+    option { background:#121b26; color:var(--text); }
+    .text-action { border:0; padding:4px 0; background:transparent; color:var(--blue); cursor:pointer; font-size:.76rem; font-weight:750; }
+    .mini-button { border:1px solid #3a5265; border-radius:12px; background:#192736; color:#d8e8f5; padding:0 13px; font-size:.77rem; font-weight:800; white-space:nowrap; cursor:pointer; }
+    .mini-button:disabled { opacity:.5; cursor:wait; }
+    .hint { color:#8798a7; font-size:.76rem; margin:7px 0 0; }
+    .hint a { color:var(--blue); text-decoration:none; }
+    .upload-zone { position:relative; border:1px dashed #4b6477; border-radius:16px; background:#0c151e; padding:18px 14px; text-align:center; transition:border-color .15s, background .15s; }
+    .upload-zone.drag { border-color:var(--green); background:#16231c; }
+    .upload-icon { margin:0 auto 8px; width:42px; height:42px; display:grid; place-items:center; border-radius:13px; color:var(--green); background:#263729; }
+    .upload-icon svg { width:22px; height:22px; }
+    .upload-title { font-weight:800; font-size:.91rem; margin:0 0 3px; }
+    .upload-sub { font-size:.77rem; color:var(--muted); margin:0; }
+    .upload-zone input[type="file"] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+    .picked-files { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .file-pill { display:inline-flex; gap:7px; align-items:center; max-width:100%; padding:7px 10px; border:1px solid #304454; border-radius:11px; background:#15212c; color:#dce7ef; font-size:.75rem; }
+    .file-pill b { color:var(--green); font-weight:850; }
+    .file-pill .filename { overflow-wrap:anywhere; }
+    .action-row { display:flex; gap:10px; margin-top:17px; }
+    .primary-button, .secondary-button { min-height:48px; border-radius:14px; border:1px solid transparent; padding:12px 16px; font-weight:850; cursor:pointer; transition:transform .08s, opacity .15s, border-color .15s; }
+    button:active { transform:scale(.985); }
+    .primary-button { flex:1; display:flex; align-items:center; justify-content:center; gap:9px; background:var(--green); color:#142016; box-shadow:0 7px 20px #a5f36b16; }
+    .primary-button svg { width:18px; height:18px; }
+    .secondary-button { background:#172532; border-color:#34495a; color:#e0eaf3; }
+    button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .inline-status { display:none; align-items:flex-start; gap:10px; margin-top:14px; padding:12px 13px; border-radius:13px; background:#0e1821; border:1px solid #2a3c4d; color:#b9c8d5; font-size:.82rem; }
+    .inline-status.show { display:flex; }
+    .inline-status.error { border-color:#733a43; background:#28171c; color:#ffbfc2; }
+    .inline-status.success { border-color:#3e6842; background:#142218; color:#d3ffc0; }
+    .queue-capacity { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:11px; }
+    .queue-capacity-card { min-width:0; padding:10px 11px; border:1px solid #304454; border-radius:12px; background:rgba(7,13,20,.58); }
+    .queue-capacity-label { color:#aebdca; font-size:.7rem; font-weight:800; line-height:1.3; }
+    .queue-capacity-count { margin-top:5px; color:#e9f2f8; font-size:1.35rem; line-height:1.1; font-weight:950; font-variant-numeric:tabular-nums; }
+    .queue-capacity-card.active { border-color:#3e6842; }
+    .queue-capacity-card.active .queue-capacity-count { color:#a5f36b; }
+    .queue-capacity-card.waiting { border-color:#80602d; }
+    .queue-capacity-card.waiting .queue-capacity-count { color:#ffd17a; }
+    @media (max-width:420px) { .queue-capacity { gap:6px; } .queue-capacity-card { padding:9px 7px; } .queue-capacity-label { font-size:.64rem; } .queue-capacity-count { font-size:1.2rem; } }
+    .queue-help { margin-top:10px; padding:11px 13px; border:1px solid #2b4050; border-radius:13px; background:rgba(12,21,30,.72); color:#aebdca; font-size:.76rem; }
+    .queue-help-title { margin:0 0 5px; color:#dce8f1; font-size:.79rem; font-weight:850; }
+    .queue-help p { margin:3px 0; }
+    .queue-help strong { color:var(--green); font-weight:850; }
+    .inline-status .status-dot { width:8px; height:8px; border-radius:50%; background:var(--blue); margin-top:6px; flex-shrink:0; }
+    .inline-status.error .status-dot { background:#ff6f7a; }
+    .inline-status.success .status-dot { background:var(--green); }
+    .progress-wrap { display:none; margin-top:14px; padding:13px 14px; border:1px solid #34495a; border-radius:15px; background:linear-gradient(145deg,rgba(23,35,49,.96),rgba(12,21,30,.96)); box-shadow:0 12px 28px #00000020; }
+    .progress-wrap.show { display:block; }
+    .progress-meta { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#c4d1dc; font-size:.78rem; font-weight:750; margin-bottom:9px; }
+    .progress-meta span:first-child { min-width:0; overflow-wrap:anywhere; }
+    .progress-meta span:last-child { flex-shrink:0; color:var(--green); font-size:.82rem; font-variant-numeric:tabular-nums; font-weight:900; }
+    .progress-track { height:9px; background:#263442; border-radius:99px; overflow:hidden; }
+    .progress-bar { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#87d96a,#c8ff98); transition:width .2s; }
+    .progress-track.is-indeterminate .progress-bar { width:38% !important; animation:progress-indeterminate 1.55s cubic-bezier(.55,.08,.42,.92) infinite; }
+    .floating-progress-dock { position:fixed; top:76px; left:50%; z-index:70; width:min(868px,calc(100vw - 24px)); pointer-events:none; opacity:0; visibility:hidden; transform:translate(-50%,-9px); transition:opacity .18s ease,transform .18s ease,visibility .18s ease; }
+    .floating-progress-dock.show { opacity:1; visibility:visible; transform:translate(-50%,0); }
+    .floating-progress-card { padding:12px 15px 13px; border:1px solid #496176; border-radius:16px; background:rgba(17,27,38,.96); box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.045); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .floating-progress-track { height:9px; }
+    .floating-progress-bar { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#87d96a,#c8ff98); transition:width .2s; }
+    .floating-progress-track.is-indeterminate .floating-progress-bar { width:38% !important; animation:progress-indeterminate 1.55s cubic-bezier(.55,.08,.42,.92) infinite; }
+    .results { display:none; }
+    .results.show { display:block; }
+    .result-head { display:flex; gap:12px; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+    .result-head h2 { font-size:1.23rem; }
+    .result-head p { color:var(--muted); margin:4px 0 0; font-size:.81rem; }
+    .summary-chip { flex-shrink:0; border:1px solid #3a5740; border-radius:12px; padding:8px 10px; color:var(--green); background:#18291d; font-size:.76rem; font-weight:850; }
+    .download-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 17px; }
+    .download-actions .primary-button, .download-actions .secondary-button { width:100%; flex:none; }
+    .download-actions .secondary-button { background:#172b3a; border-color:#35516a; }
+    .download-actions small { display:block; font-size:.68rem; font-weight:600; opacity:.75; margin-top:2px; }
+    .mod-list { display:flex; flex-direction:column; gap:10px; }
+    .mod-card { border:1px solid #ffffff; border-radius:15px; padding:13px; background:#101a24; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; }
+    .mod-main { min-width:0; }
+    .mod-title-row { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:3px; }
+    .mod-title { font-size:.89rem; font-weight:850; overflow-wrap:anywhere; }
+    .status-badge { display:inline-flex; padding:3px 7px; border-radius:7px; font-size:.64rem; letter-spacing:.025em; font-weight:900; white-space:nowrap; }
+    .status-badge.update { color:#d1ffad; background:#274329; }
+    .status-badge.current { color:#b6d9f2; background:#1d3549; }
+    .mod-meta { color:#8296a7; font-size:.73rem; overflow-wrap:anywhere; }
+    .mod-file { color:#b7c7d4; font-size:.76rem; margin-top:6px; overflow-wrap:anywhere; }
+    .mod-download { color:#dfffd0; background:#203a25; border:1px solid #3c6540; min-height:39px; padding:9px 11px; border-radius:11px; font-size:.75rem; font-weight:850; white-space:nowrap; cursor:pointer; }
+    .mod-download:disabled { opacity:.4; }
+    .empty-state { border:1px dashed #3d5161; border-radius:14px; padding:22px 14px; text-align:center; color:var(--muted); font-size:.85rem; }
+    .unable-section { margin-top:22px; border-top:1px solid #263442; padding-top:18px; }
+    .unable-head { display:flex; align-items:center; gap:9px; margin-bottom:11px; }
+    .unable-mark { width:27px; height:27px; display:grid; place-items:center; border-radius:9px; background:#49212a; color:#ff949c; font-weight:950; }
+    .unable-head h3 { margin:0; font-size:.99rem; }
+    .unable-head .count { color:#ffb1b7; background:#3c1e25; padding:2px 7px; border-radius:7px; font-size:.72rem; font-weight:850; }
+    .error-list { display:flex; flex-wrap:wrap; gap:9px; align-items:stretch; }
+    .error-chip { display:flex; flex-direction:column; gap:3px; max-width:100%; min-width:120px; padding:9px 11px; border:1px solid #803841; border-radius:11px; background:var(--red-bg); color:var(--red); }
+    .error-name { font-size:.79rem; font-weight:850; overflow-wrap:anywhere; }
+    .error-reason { font-size:.69rem; color:#ffcccc; overflow-wrap:anywhere; }
+    .fineprint { margin:17px 1px 0; color:#7f91a0; font-size:.72rem; }
+    .fineprint a { color:#9acdf3; }
+    .footer { text-align:center; color:#8293a1; font-size:.73rem; line-height:1.65; margin:0; }
+    .site-footer { margin:24px 0 0; padding:19px 8px 0; border-top:1px solid #263442; text-align:center; }
+    .project-version { display:flex; flex-direction:column; align-items:center; gap:4px; margin-top:15px; }
+    .project-version-label { color:#718496; font-size:.65rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .project-version-value { color:var(--green); font-size:.94rem; font-weight:950; letter-spacing:.025em; text-shadow:0 0 16px #a5f36b25; }
+    .footer-bottom-space { height:150px; width:100%; }
+    .spinner { width:16px; height:16px; border:2px solid #14201650; border-top-color:#142016; border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:600px) {
+      .shell { padding:17px 12px calc(28px + env(safe-area-inset-bottom)); }
+      .topline { margin-bottom:13px; }
+      .local-pill { font-size:.67rem; padding:5px 8px; }
+      .hero { padding:11px 1px 19px; }
+      .hero p { font-size:.9rem; }
+      .steps { gap:6px; margin-bottom:14px; }
+      .step { padding:8px 7px; gap:6px; flex-direction:column; align-items:flex-start; }
+      .step span:last-child { font-size:.69rem; }
+      .panel { padding:15px; border-radius:17px; }
+      .grid { grid-template-columns:1fr; gap:12px; }
+      .field.full { grid-column:auto; }
+      .mini-button { min-height:42px; }
+      .action-row { flex-direction:column; }
+      .action-row .secondary-button { min-height:43px; }
+      .download-actions { grid-template-columns:1fr; }
+      .result-head { align-items:flex-start; }
+      .mod-card { grid-template-columns:minmax(0,1fr); gap:10px; }
+      .mod-download { justify-self:stretch; }
+      .latest-file-actions { align-items:stretch; flex-direction:column; }
+      .latest-file-actions .mod-download { width:100%; }
+      .summary-chip { font-size:.69rem; }
+      .site-footer { margin-top:21px; padding:17px 4px 0; }
+      .footer-bottom-space { height:125px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+    /* Sticky top menu with compact language switch */
+    .topline.app-bar {
+      position: sticky; top: 0; z-index: 50;
+      margin: -24px -16px 18px; padding: 11px 16px;
+      background: rgba(11,17,24,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(67,91,110,.48);
+      box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    }
+    .topbar-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; min-width:0; }
+    .language-switch { display:flex; align-items:center; gap:3px; padding:3px; border:1px solid #34495a; border-radius:12px; background:#0d151e; flex-shrink:0; }
+    .language-button { border:0; border-radius:9px; padding:7px 11px; min-height:34px; background:transparent; color:#b9c8d5; font-size:.75rem; font-weight:850; cursor:pointer; transition:background .2s,color .2s,transform .2s; }
+    .language-button.active { background:var(--green); color:#132016; box-shadow:0 4px 15px #a5f36b22; }
+    .language-button:hover { transform:translateY(-1px); }
+    .picked-files { max-height:148px; overflow-y:auto; overscroll-behavior:contain; padding:9px; border:1px solid #263a4b; border-radius:13px; background:rgba(7,13,20,.44); scrollbar-color:#405a6b #111b25; }
+    .mod-list-viewport { max-height:min(56vh, 500px); min-height:76px; overflow-y:auto; overscroll-behavior:contain; padding:10px; border:1px solid #314657; border-radius:17px; background:rgba(7,13,20,.56); scrollbar-color:#4d6a7d #101923; }
+    .mod-list { display:flex; flex-direction:column; gap:10px; }
+    .error-list-viewport { max-height:178px; overflow-y:auto; overscroll-behavior:contain; padding:8px; border:1px solid #5a3038; border-radius:13px; background:rgba(20,8,12,.3); scrollbar-color:#75414a #28171c; }
+    .status-group { margin-top:19px; padding-top:17px; border-top:1px solid #263442; }
+    .status-group-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; }
+    .status-group-head h3 { margin:0; font-size:.98rem; }
+    .status-group-head p { margin:3px 0 0; color:var(--muted); font-size:.75rem; }
+    .status-count { display:inline-flex; align-items:center; justify-content:center; min-width:29px; min-height:25px; padding:3px 8px; border:1px solid #3a5740; border-radius:8px; color:var(--green); background:#18291d; font-size:.74rem; font-weight:900; }
+    .status-count.current-count { color:#c7e5ff; border-color:#345570; background:#172c3b; }
+    .mod-title-link { color:inherit; text-decoration:none; }
+    .mod-title-link:hover, .mod-title-link:focus-visible { color:var(--blue); text-decoration:underline; }
+    .mod-version-link { display:inline-flex; align-items:center; gap:5px; margin-top:9px; color:#9ed5ff; font-size:.74rem; font-weight:800; text-decoration:none; }
+    .mod-version-link:hover { text-decoration:underline; }
+    .error-name-link { color:#ffced1; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+    .backend-button-row { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 9px; }
+    .backend-button-row .mini-button { min-height:39px; }
+    .backend-test-error-panel { margin:18px 0 0; padding:14px; border:1px solid #a53f4c; border-radius:14px; background:linear-gradient(145deg,#3a1820,#211218); color:#ffd8dc; box-shadow:0 12px 26px #00000024; }
+    .backend-test-error-panel[hidden] { display:none; }
+    .backend-test-error-panel h3 { margin:0 0 7px; font-size:.91rem; color:#ffb9c0; }
+    .backend-test-error-panel pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font: .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .list-scroll-hint { margin:0 0 8px; color:#91a3b3; font-size:.73rem; }
+    .latest-file-box { margin-top:9px; padding:10px 11px; border:1px solid #638a42; border-radius:12px; background:linear-gradient(125deg,rgba(44,76,36,.82),rgba(24,48,31,.92)); box-shadow:inset 0 1px rgba(255,255,255,.04); }
+    .latest-file-label { display:flex; align-items:center; gap:7px; margin-bottom:5px; color:#d8ffbb; font-size:.69rem; font-weight:950; letter-spacing:.035em; }
+    .latest-file-star { display:grid; place-items:center; width:20px; height:20px; border-radius:6px; color:#1c2b16; background:#c8ff93; font-size:.9rem; }
+    .latest-file-name { color:#f1ffe8; font-size:.86rem; line-height:1.35; font-weight:950; overflow-wrap:anywhere; }
+    .latest-file-meta { margin-top:5px; color:#b9d8aa; font-size:.7rem; overflow-wrap:anywhere; }
+    .current-file-line { margin-top:7px; color:#9eb0bf; font-size:.72rem; overflow-wrap:anywhere; }
+    .file-label { color:#d4e0e8; font-weight:850; }
+    .brand-mark { animation: mark-float 4.2s ease-in-out infinite; }
+    .hero .eyebrow { animation: soft-appear .5s ease both; }
+    .hero h1 { animation: hero-rise .65s cubic-bezier(.2,.7,.25,1) both; }
+    .hero p { animation: soft-appear .7s ease .12s both; }
+    .step { animation: card-pop .42s cubic-bezier(.2,.7,.25,1) both; }
+    .step:nth-child(2) { animation-delay: .07s; }
+    .step:nth-child(3) { animation-delay: .14s; }
+    .panel { animation: panel-rise .48s cubic-bezier(.2,.7,.25,1) both; }
+    .panel:nth-of-type(2) { animation-delay: .06s; }
+    .panel:nth-of-type(3) { animation-delay: .12s; }
+    .section-heading h2 { text-wrap:balance; }
+    .mod-card::before { content:""; position:absolute; inset:0 auto 0 0; width:2px; background:linear-gradient(180deg,transparent,#ffffffbb,transparent); opacity:0; pointer-events:none; }
+    .mod-card { position:relative; overflow:hidden; }
+    .mod-card:hover::before { opacity:1; animation:scan-glint .7s ease both; }
+    .language-button { transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease; }
+    .language-button:hover:not(.active) { transform:translateY(-1px); }
+    .mini-button,.secondary-button { transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+    .mini-button:not(:disabled):hover,.secondary-button:not(:disabled):hover { transform:translateY(-1px); border-color:#ffffffa8; }
+    .upload-icon { transition:transform .25s ease,box-shadow .25s ease; }
+    .upload-zone:hover .upload-icon { transform:translateY(-3px) rotate(-4deg); box-shadow:0 9px 26px #a5f36b20; }
+    .results.show { animation:soft-appear .38s ease both; }
+    .mod-card:nth-child(3n+2) { animation-delay:.035s; }
+    .mod-card:nth-child(3n) { animation-delay:.07s; }
+    .section-icon { transition:transform .25s ease,box-shadow .25s ease; }
+    .panel:hover .section-icon { transform:rotate(-5deg) scale(1.045); box-shadow:0 0 22px #a5f36b12; }
+    .upload-zone:hover:not(.drag) { border-color:#b8e8ff; background:#101e2a; box-shadow:inset 0 0 0 1px #b8e8ff14,0 12px 32px #00000020; }
+    .latest-file-box { transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .latest-file-box:hover { transform:translateY(-2px); border-color:#c8ff93; box-shadow:0 12px 30px #00000020,inset 0 1px #ffffff12; }
+    .status-count { animation:count-breathe 3.4s ease-in-out infinite; }
+    .primary-button:not(:disabled) { box-shadow:0 7px 20px #a5f36b16; }
+    .primary-button:not(:disabled):hover { box-shadow:0 9px 28px #a5f36b24; }
+    .progress-track { position:relative; }
+    .progress-bar { position:relative; overflow:hidden; }
+    .progress-bar::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 20%,#ffffff55 50%,transparent 80%); transform:translateX(-110%); animation:progress-shine 1.65s linear infinite; }
+    .mod-card { animation: card-pop .38s cubic-bezier(.2,.7,.25,1) both; transition:border-color .2s,transform .2s,box-shadow .2s; }
+    .mod-card:hover { border-color:#ffffff; transform:translateY(-2px); box-shadow:0 0 0 1px #ffffff35,0 10px 26px #00000035; }
+    .file-pill, .error-chip { animation: soft-appear .28s ease both; }
+    .panel { transition:border-color .22s,box-shadow .22s,transform .22s; animation: rise-in .52s cubic-bezier(.2,.65,.25,1) both; }
+    .panel:focus-within { border-color:#385342; }
+    .hero, .steps, .topline { animation: rise-in .48s cubic-bezier(.2,.65,.25,1) both; }
+    .steps .step { animation: rise-in .45s ease both; }
+    .steps .step:nth-child(2) { animation-delay:.06s; }
+    .steps .step:nth-child(3) { animation-delay:.12s; }
+    button, input, select, .upload-zone { transition:transform .16s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+    button:hover:not(:disabled) { filter:brightness(1.06); }
+    input:hover:not(:disabled), select:hover:not(:disabled) { border-color:#536a7e; }
+    .backend-unavailable { position:fixed; inset:0; z-index:1100; display:grid; place-items:center; padding:22px; overflow:auto; background:rgba(4,8,13,.86); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); }
+    .backend-unavailable.is-hidden { display:none; }
+    .backend-unavailable-card { width:min(440px,100%); padding:24px 21px 20px; border:1px solid #70434a; border-radius:22px; background:linear-gradient(145deg,#20252e,#141922); box-shadow:0 25px 90px rgba(0,0,0,.58); animation:modal-enter .28s ease both; }
+    .backend-status-icon { display:grid; place-items:center; width:42px; height:42px; margin:0 0 13px; border:1px solid #a45a62; border-radius:13px; color:#ffb8bf; background:#3a2027; font-size:1.25rem; font-weight:950; }
+    .backend-unavailable-card h2 { margin:0 0 8px; font-size:1.1rem; }
+    .backend-unavailable-card p { margin:0; color:#c2ccd6; font-size:.84rem; line-height:1.6; overflow-wrap:anywhere; }
+    .backend-modal-actions { display:grid; gap:9px; margin-top:18px; }
+    .backend-modal-actions .primary-button, .backend-modal-actions .secondary-button { width:100%; min-height:43px; }
+    .latest-file-list { display:grid; gap:8px; }
+    .latest-file-box { margin-top:9px; }
+    .latest-file-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; }
+    .latest-file-actions .mod-version-link { margin-top:0; }
+    .latest-file-actions .mod-download { white-space:normal; }
+    .channel-status { display:inline-flex; padding:3px 7px; border-radius:7px; font-size:.62rem; font-weight:900; }
+    .channel-status.update { color:#d1ffad; background:#274329; }
+    .channel-status.current { color:#b6d9f2; background:#1d3549; }
+    .captcha-gate { position:fixed; inset:0; z-index:1001; display:grid; place-items:center; padding:22px; overflow:auto; background:rgba(5,10,15,.93); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); opacity:1; visibility:visible; transition:opacity .3s ease,visibility .3s ease; }
+    .captcha-gate.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .captcha-card { width:min(430px,100%); padding:25px 20px 22px; border:1px solid #3c5263; border-radius:22px; background:linear-gradient(145deg,#172433,#0e1721); box-shadow:0 25px 90px rgba(0,0,0,.5); text-align:center; }
+    .captcha-card h2 { margin:0 0 8px; font-size:1.12rem; }
+    .captcha-card p { margin:0 0 15px; color:#a8b8c6; font-size:.83rem; }
+    .captcha-widget { display:flex; justify-content:center; min-height:80px; overflow:visible; }
+    .captcha-state { margin-top:13px !important; padding:10px 12px; border:1px solid #33485a; border-radius:12px; background:#0b151e; color:#b7c9d8 !important; overflow-wrap:anywhere; }
+    .captcha-state.error { border-color:#733a43; background:#28171c; color:#ffbfc2 !important; }
+    .captcha-state.success { border-color:#3e6842; background:#142218; color:#d3ffc0 !important; }
+    .captcha-attribution { margin-top:12px !important; font-size:.7rem !important; }
+    .captcha-attribution a { color:#9ed5ff; }
+    .loading-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:24px; background:rgba(5,10,15,.84); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); opacity:1; visibility:visible; transition:opacity .42s ease,visibility .42s ease; }
+    .loading-overlay.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .loading-card { width:min(340px,100%); padding:27px 23px 24px; border:1px solid #3c5263; border-radius:23px; background:linear-gradient(145deg,#172433,#0e1721); box-shadow:0 25px 90px rgba(0,0,0,.5); text-align:center; animation:modal-enter .5s cubic-bezier(.2,.8,.25,1) both; }
+    .loading-logo { margin:0 auto 15px; width:54px; height:54px; border-radius:17px; }
+    .loading-logo svg { width:29px; height:29px; }
+    .loading-spinner { width:29px; height:29px; margin:0 auto 12px; border:3px solid #496342; border-top-color:#c3ff8d; border-radius:50%; animation:spin .72s linear infinite; }
+    .loading-card h2 { margin:0 0 7px; font-size:1.1rem; }
+    .loading-card p { margin:0 auto 18px; color:#a8b8c6; font-size:.82rem; }
+    .loading-track { height:5px; overflow:hidden; border-radius:99px; background:#263849; }
+    .loading-track span { display:block; width:38%; height:100%; border-radius:99px; background:linear-gradient(90deg,#89d96d,#d1ff9a); animation:loading-track 1.05s ease-in-out infinite alternate; }
+    @keyframes rise-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes soft-appear { from { opacity:0; transform:scale(.985); } to { opacity:1; transform:scale(1); } }
+    @keyframes card-pop { from { opacity:0; transform:translateY(7px) scale(.992); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes hero-rise { from { opacity:0; transform:translateY(13px); filter:blur(4px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+    @keyframes panel-rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes modal-enter { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes loading-track { from { transform:translateX(-12%); } to { transform:translateX(180%); } }
+    @keyframes owner-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.055); } }
+    @keyframes owner-glow { 0%,100% { text-shadow:0 0 7px #a5f36b18; } 50% { text-shadow:0 0 19px #a5f36b58,0 0 32px #8bc9ff18; } }
+    @keyframes mark-float { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-2px) rotate(1.2deg); } }
+    @keyframes count-breathe { 0%,100% { box-shadow:0 0 0 #a5f36b00; } 50% { box-shadow:0 0 16px #a5f36b12; } }
+    @keyframes progress-shine { to { transform:translateX(110%); } }
+    @keyframes progress-indeterminate { 0% { transform:translateX(-125%); } 55% { transform:translateX(115%); } 100% { transform:translateX(310%); } }
+    @keyframes scan-glint { 0% { opacity:0; transform:translateX(-120%); } 30%,70% { opacity:.7; } 100% { opacity:0; transform:translateX(120%); } }
+    @media (max-width:600px) {
+      .floating-progress-dock { width:calc(100vw - 20px); }
+      .floating-progress-card { padding:11px 12px 12px; border-radius:14px; }
+      .progress-wrap { padding:12px; }
+      .topline.app-bar { margin:-17px -12px 14px; padding:9px 12px; gap:8px; }
+      .brand { gap:8px; }
+      .brand-mark { width:36px; height:36px; border-radius:12px; }
+      .brand-mark svg { width:22px; height:22px; }
+      .brand-name { gap:0 .12em; font-size:.83rem; max-width:min(56vw,260px); }
+      .brand-prefix { font-size:.66em; }
+      .brand-owner { font-size:.9em; }
+      .brand-sub { font-size:.64rem; }
+      .topbar-actions { gap:6px; }
+      .local-pill { display:none; }
+      .language-switch { gap:2px; }
+      .language-button { padding:6px 8px; min-height:31px; font-size:.7rem; }
+      .mod-list-viewport { max-height:54vh; padding:7px; }
+      .latest-file-name { font-size:.81rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+    }
+
+  </style>
+    </head>
+    <body>
+        <div id="loadingOverlay" class="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
+            <div class="loading-card">
+                <div class="brand-mark loading-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 4.5h9.2L19 9.3v10.2H5V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M14 4.8v4.8h4.7M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="loading-spinner" aria-hidden="true">
+                </div>
+                <h2 id="loadingTitle" data-i18n="loadingTitle">
+                    กำลังเปิด Mod Scanner Updater
+                </h2>
+                <p data-i18n="loadingText">
+                    กำลังเตรียมหน้าเว็บและตัวเลือกสำหรับตรวจม็อด…
+                </p>
+                <div class="loading-track" aria-hidden="true">
+                    <span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="captchaGate" class="captcha-gate" role="dialog" aria-modal="true" aria-labelledby="captchaGateTitle">
+            <div class="captcha-card">
+                <div class="brand-mark loading-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 4.5h9.2L19 9.3v10.2H5V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M14 4.8v4.8h4.7M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 id="captchaGateTitle" data-i18n="captchaGateTitle">
+                    ยืนยันว่าเป็นมนุษย์
+                </h2>
+                <p data-i18n="captchaGateText">
+                    ทำ CAPTCHA ให้เสร็จก่อนเริ่มใช้งาน Mod Scanner Updater ระบบจะสร้าง session ใหม่สำหรับการเปิดเว็บครั้งนี้
+                </p>
+                <div id="captchaWidget" class="captcha-widget">
+                </div>
+                <p id="captchaState" class="captcha-state" role="status" aria-live="polite" data-i18n="captchaWaiting">
+                    รอการยืนยัน CAPTCHA…
+                </p>
+                <p class="captcha-attribution" data-i18n-html="captchaProviderNote">
+                    ใช้บริการ hCaptcha ·
+                    <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">
+                        นโยบายความเป็นส่วนตัว
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div id="backendUnavailableModal" class="backend-unavailable is-hidden" role="dialog" aria-modal="true" aria-labelledby="backendUnavailableTitle">
+            <div class="backend-unavailable-card">
+                <div class="backend-status-icon" aria-hidden="true">
+                    !
+                </div>
+                <h2 id="backendUnavailableTitle" data-i18n="backendUnavailableTitle">
+                    เชื่อมต่อ Backend ไม่สำเร็จ
+                </h2>
+                <p id="backendUnavailableMessage">
+                    Mod Scanner Updater ยังติดต่อ Backend หรือบริการที่จำเป็นไม่ได้ จึงพักการตรวจม็อดและดาวน์โหลดไว้ก่อน ลองตรวจการเชื่อมต่อแล้วกดลองใหม่
+                </p>
+                <div class="backend-modal-actions">
+                    <button id="retryBackendBtn" class="primary-button" type="button" data-i18n="retryBackend">
+                        ลองเชื่อมต่อใหม่
+                    </button>
+                    <button id="dismissBackendBtn" class="secondary-button" type="button" data-i18n="dismissBackend">
+                        ปิดข้อความ
+                    </button>
+                </div>
+            </div>
+        </div>
+        <main class="shell">
+            <div class="topline app-bar">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 4.5h9.2L19 9.3v10.2H5V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M14 4.8v4.8h4.7M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="brand-copy">
+                        <div class="brand-name" role="text" aria-label="mod-scanner-updater-by-Mattrixthai9911">
+                            <span class="brand-prefix">
+                                mod-scanner-updater-by-
+                            </span>
+                            <span id="brandOwnerName" class="brand-owner" aria-hidden="true">
+                                Mattrixthai9911
+                            </span>
+                        </div>
+                        <div class="brand-sub" data-i18n="brandSub">
+                            Minecraft Java · Mod updates
+                        </div>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="local-pill" data-i18n="privateLabel">
+                        API key stays server-side · never exposed
+                    </div>
+                    <div class="language-switch" role="group" aria-label="Language / ภาษา" data-i18n-aria-label="languageSwitch">
+                        <button type="button" class="language-button active" id="langTh" aria-pressed="true">
+                            ไทย
+                        </button>
+                        <button type="button" class="language-button" id="langEn" aria-pressed="false">
+                            EN
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <section class="hero">
+                <div class="eyebrow" data-i18n="eyebrow">
+                    MOD LIBRARY · UPDATE SCANNER
+                </div>
+                <h1 data-i18n-html="heroTitle">
+                    Keep your mods
+                    <br>
+                    <span>
+                        up to date.
+                    </span>
+                </h1>
+                <p data-i18n-html="heroDescription">
+                    เลือกเวอร์ชันเกมกับ loader อัปโหลดไฟล์
+                    <code>
+                        .jar
+                    </code>
+                    ที่ใช้อยู่ แล้วเช็กไฟล์ล่าสุดจาก CurseForge พร้อมดาวน์โหลดแยกไฟล์หรือรวมเป็น
+                    <b>
+                        mods.zip
+                    </b>
+                    สำหรับใช้งานส่วนตัว
+                </p>
+            </section>
+            <div class="steps" aria-label="ขั้นตอนการทำงาน" data-i18n-aria-label="stepsAria">
+                <div class="step">
+                    <span class="step-num">
+                        01
+                    </span>
+                    <span data-i18n="step1">
+                        ตั้งค่าเกม
+                    </span>
+                </div>
+                <div class="step">
+                    <span class="step-num">
+                        02
+                    </span>
+                    <span data-i18n="step2">
+                        อัปโหลดและตรวจ
+                    </span>
+                </div>
+                <div class="step">
+                    <span class="step-num">
+                        03
+                    </span>
+                    <span data-i18n="step3">
+                        ดาวน์โหลด ZIP
+                    </span>
+                </div>
+            </div>
+            <section class="panel" aria-labelledby="settings-title">
+                <div class="section-heading">
+                    <div class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4 7h16M7 4v6M4 17h16m-5-3v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="settings-title" data-i18n="settingsTitle">
+                            Game configuration
+                        </h2>
+                        <p class="section-desc" data-i18n="settingsDesc">
+                            เลือกเป้าหมายที่ต้องการให้ม็อดรองรับ
+                        </p>
+                    </div>
+                </div>
+                <div class="grid">
+                    <div class="field full">
+                        <div class="backend-button-row">
+                            <button type="button" class="mini-button" id="testBackendBtn" data-i18n="testBackend">
+                                ทดสอบ Backend
+                            </button>
+                        </div>
+                        <p class="hint" data-i18n="versionListHint">
+                            รายการเรียงจาก Minecraft Java Release ล่าสุดลงมาถึง 1.20.1 โดยไม่ต้องโหลดจาก Backend
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label for="gameVersion" data-i18n="minecraftVersionLabel">
+                            เวอร์ชัน Minecraft
+                        </label>
+                        <select id="gameVersion" aria-label="Minecraft version" data-i18n-aria-label="minecraftVersionLabel">
+                            <option value="26.3" selected>26.3</option>
+                            <option value="26.2">26.2</option>
+                            <option value="26.1.2">26.1.2</option>
+                            <option value="26.1.1">26.1.1</option>
+                            <option value="26.1">26.1</option>
+                            <option value="1.21.11">1.21.11</option>
+                            <option value="1.21.10">1.21.10</option>
+                            <option value="1.21.9">1.21.9</option>
+                            <option value="1.21.8">1.21.8</option>
+                            <option value="1.21.7">1.21.7</option>
+                            <option value="1.21.6">1.21.6</option>
+                            <option value="1.21.5">1.21.5</option>
+                            <option value="1.21.4">1.21.4</option>
+                            <option value="1.21.3">1.21.3</option>
+                            <option value="1.21.2">1.21.2</option>
+                            <option value="1.21.1">1.21.1</option>
+                            <option value="1.21">1.21</option>
+                            <option value="1.20.6">1.20.6</option>
+                            <option value="1.20.5">1.20.5</option>
+                            <option value="1.20.4">1.20.4</option>
+                            <option value="1.20.3">1.20.3</option>
+                            <option value="1.20.2">1.20.2</option>
+                            <option value="1.20.1">1.20.1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="loader" data-i18n="loaderLabel">
+                            Minecraft loader
+                        </label>
+                        <select id="loader">
+                            <optgroup label="Supported loaders" data-i18n-label="currentLoaders">
+                                <option value="4">
+                                    Fabric
+                                </option>
+                                <option value="1" selected>
+                                    Forge
+                                </option>
+                                <option value="6">
+                                    NeoForge
+                                </option>
+                                <option value="5">
+                                    Quilt
+                                </option>
+                            </optgroup>
+                        </select>
+                        <p class="hint" data-i18n="loaderCompatHint">
+                            Loader รุ่นเก่าอาจไม่รองรับ Minecraft รุ่นใหม่ทุกเวอร์ชัน การมีตัวเลือกไม่ได้แปลว่าม็อดทุกตัวรองรับคู่นี้
+                        </p>
+                    </div>
+                    <div class="field full">
+                        <label for="channel" data-i18n="channelLabel">
+                            Channel type
+                        </label>
+                        <select id="channel">
+                            <option value="release" data-i18n="release">
+                                Release
+                            </option>
+                            <option value="beta" data-i18n="beta">
+                                Beta
+                            </option>
+                            <option value="alpha" data-i18n="alpha">
+                                Alpha
+                            </option>
+                            <option value="release-beta" selected data-i18n="releaseBeta">
+                                Release + Beta
+                            </option>
+                            <option value="release-beta-alpha" data-i18n="releaseBetaAlpha">
+                                Release + Beta + Alpha
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+            <section class="panel" aria-labelledby="upload-title">
+                <div class="section-heading">
+                    <div class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5.5h14V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="upload-title" data-i18n="installedMods">
+                            ไฟล์ม็อดที่มีอยู่
+                        </h2>
+                        <p class="section-desc" data-i18n="installedModsDesc">
+                            เลือกไฟล์ .jar ได้หลายไฟล์ ระบบจับคู่ด้วย fingerprint ไม่เดาจากชื่อไฟล์อย่างเดียว
+                        </p>
+                    </div>
+                </div>
+                <div id="uploadZone" class="upload-zone">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5.5h14V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="upload-title" data-i18n="uploadTitle">
+                        แตะเพื่อเลือกไฟล์ .jar
+                    </p>
+                    <p class="upload-sub" data-i18n="uploadDesc">
+                        หรือ drag & drop · รองรับหลายไฟล์ · เลือกเฉพาะ .jar เท่านั้น
+                    </p>
+                    <input id="jarFiles" type="file" accept=".jar,application/java-archive" multiple aria-label="เลือกไฟล์ jar" data-i18n-aria-label="uploadTitle">
+                </div>
+                <div id="pickedFiles" class="picked-files" aria-live="polite">
+                </div>
+                <div class="action-row">
+                    <button type="button" id="checkBtn" class="primary-button" disabled>
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span data-i18n="checkUpdates">
+                            ตรวจอัปเดต
+                        </span>
+                    </button>
+                    <button type="button" id="clearBtn" class="secondary-button" data-i18n="clearFiles">
+                        ล้างรายการ
+                    </button>
+                </div>
+                <div id="liveStatus" class="inline-status" role="status" aria-live="polite">
+                    <span class="status-dot">
+                    </span>
+                    <span id="statusText">
+                    </span>
+                </div>
+                <div class="queue-capacity" aria-label="จำนวน Client ที่กำลังทำงานและรอคิว" data-i18n-aria-label="queueCapacityTitle">
+                    <div class="queue-capacity-card active">
+                        <div class="queue-capacity-label" data-i18n="queueActiveLabel">Active Queue</div>
+                        <div class="queue-capacity-count" id="queueActiveCount" aria-live="polite">0</div>
+                    </div>
+                    <div class="queue-capacity-card waiting">
+                        <div class="queue-capacity-label" data-i18n="queueWaitingLabel">Waiting Queue</div>
+                        <div class="queue-capacity-count" id="queueWaitingCount" aria-live="polite">0</div>
+                    </div>
+                </div>
+                <div class="queue-help" aria-label="คำอธิบายตำแหน่งคิว" data-i18n-aria-label="queueHelpTitle">
+                    <p class="queue-help-title" data-i18n="queueHelpTitle">วิธีอ่านตำแหน่งคิว</p>
+                    <p data-i18n-html="queueHelpPosition"><strong>ตัวเลขหน้า /</strong> คือตำแหน่งของคุณในคิว (1 คือคนถัดไป)</p>
+                    <p data-i18n-html="queueHelpTotal"><strong>ตัวเลขหลัง /</strong> คือจำนวนคนที่กำลังรอคิวทั้งหมด รวมคุณ</p>
+                </div>
+                <div id="progressWrap" class="progress-wrap" aria-live="polite">
+                    <div class="progress-meta">
+                        <span id="progressText" data-i18n="preparing">
+                            กำลังเตรียม…
+                        </span>
+                        <span id="progressPercent">
+                            0%
+                        </span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="results" class="panel results" aria-labelledby="results-title">
+                <div class="result-head">
+                    <div>
+                        <h2 id="results-title" data-i18n="scanResults">
+                            ผลการตรวจ
+                        </h2>
+                        <p id="resultSummary" data-i18n="resultSummaryDefault">
+                            ผลการตรวจจะแสดงที่นี่
+                        </p>
+                    </div>
+                    <div id="summaryChip" class="summary-chip">
+                        0 mods
+                    </div>
+                </div>
+                <div class="download-actions">
+                    <button type="button" id="downloadAllBtn" class="primary-button" disabled>
+                        <span data-i18n="downloadAll">
+                            ดาวน์โหลดทั้งหมด
+                        </span>
+                        <small data-i18n="downloadAllDesc">
+                            รวมไฟล์ล่าสุดของม็อดที่จับคู่ได้
+                        </small>
+                    </button>
+                    <button type="button" id="downloadUpdatesBtn" class="secondary-button" disabled>
+                        <span data-i18n="downloadUpdates">
+                            ดาวน์โหลดเฉพาะอัปเดต
+                        </span>
+                        <small data-i18n="downloadUpdatesDesc">
+                            เฉพาะม็อดที่พบเวอร์ชันใหม่
+                        </small>
+                    </button>
+                </div>
+                <div class="status-group">
+                    <div class="status-group-head">
+                        <div>
+                            <h3 data-i18n="updatesGroupTitle">
+                                มีอัปเดต
+                            </h3>
+                            <p data-i18n="updatesGroupDesc">
+                                เฉพาะม็อดที่พบไฟล์ใหม่กว่าไฟล์ที่อัปโหลด
+                            </p>
+                        </div>
+                        <span id="updateCount" class="status-count">
+                            0
+                        </span>
+                    </div>
+                    <p class="list-scroll-hint" data-i18n="modListHint">
+                        รายการอยู่ในกรอบนี้ · เลื่อนขึ้นลงภายในกรอบเพื่อดูม็อดทั้งหมด
+                    </p>
+                    <div class="mod-list-viewport" tabindex="0" role="region" aria-label="Updates available" data-i18n-aria-label="updatesGroupTitle">
+                        <div id="modList" class="mod-list">
+                        </div>
+                    </div>
+                </div>
+                <div class="status-group">
+                    <div class="status-group-head">
+                        <div>
+                            <h3 data-i18n="currentGroupTitle">
+                                เป็นเวอร์ชันล่าสุดอยู่แล้ว
+                            </h3>
+                            <p data-i18n="currentGroupDesc">
+                                เฉพาะม็อดที่ไฟล์ที่อัปโหลดตรงกับไฟล์ล่าสุดที่พบ
+                            </p>
+                        </div>
+                        <span id="currentCount" class="status-count current-count">
+                            0
+                        </span>
+                    </div>
+                    <p class="list-scroll-hint" data-i18n="currentListHint">
+                        กล่องนี้แสดงเฉพาะม็อดที่เป็นเวอร์ชันล่าสุดอยู่แล้ว
+                    </p>
+                    <div class="mod-list-viewport" tabindex="0" role="region" aria-label="Up to date mods" data-i18n-aria-label="currentGroupTitle">
+                        <div id="currentList" class="mod-list">
+                        </div>
+                    </div>
+                </div>
+                <div class="unable-section" id="unableSection">
+                    <div class="unable-head">
+                        <span class="unable-mark">
+                            !
+                        </span>
+                        <h3 data-i18n="unableFetch">
+                            ตรวจสอบไม่ได้
+                        </h3>
+                        <span id="unableCount" class="count">
+                            0
+                        </span>
+                    </div>
+                    <p id="unableIntro" class="hint" style="margin:0 0 11px" data-i18n="unableIntro">
+                        ไฟล์ที่จับคู่หรือหาเวอร์ชันล่าสุดตามเงื่อนไขไม่ได้จะแสดงในกรอบนี้
+                    </p>
+                    <div class="error-list-viewport" tabindex="0" role="region" aria-label="Unable to fetch" data-i18n-aria-label="unableFetch">
+                        <div id="errorList" class="error-list">
+                        </div>
+                    </div>
+                </div>
+                <p class="fineprint" data-i18n="fineprint">
+                    การดาวน์โหลดขึ้นกับสิทธิ์ของผู้ให้บริการ · API key อยู่ฝั่ง backend · ไฟล์ ZIP ถูกสร้างในหน่วยความจำของเบราว์เซอร์
+                </p>
+            </section>
+            <section id="backendTestErrorPanel" class="backend-test-error-panel" role="alert" aria-live="assertive" hidden>
+                <h3 data-i18n="backendTestErrorTitle">
+                    ข้อผิดพลาดจากการทดสอบ Backend
+                </h3>
+                <pre id="backendTestErrorText"></pre>
+            </section>
+            <footer class="site-footer">
+                <p class="footer" data-i18n="footerPrivacy">
+                    ไฟล์ JAR เดิมถูกอ่านและคำนวณ fingerprint ในเบราว์เซอร์ โดยส่งเฉพาะ fingerprint ไปตรวจผ่าน backend ไม่ได้อัปโหลด JAR เดิมขึ้น backend
+                </p>
+                <div class="project-version" aria-label="Client project version Beta 2.9.3">
+                    <span class="project-version-label" data-i18n="projectVersionLabel">เวอร์ชันโปรเจกต์ Client</span>
+                    <strong class="project-version-value">Beta 2.9.3</strong>
+                </div>
+            </footer>
+            <div class="footer-bottom-space" aria-hidden="true"></div>
+            <div id="floatingProgressDock" class="floating-progress-dock" aria-hidden="true" aria-live="off">
+                <div class="floating-progress-card">
+                    <div class="progress-meta">
+                        <span id="floatingProgressText"></span>
+                        <span id="floatingProgressPercent">0%</span>
+                    </div>
+                    <div id="floatingProgressTrack" class="progress-track floating-progress-track">
+                        <div id="floatingProgressBar" class="floating-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const PROJECT_NAME = 'mod-scanner-updater-by-Mattrixthai9911';
+      const BRAND_FULL = 'Mattrixthai9911';
+      const BRAND_COMPACT = 'mtxt9911';
+      document.title = PROJECT_NAME;
+      const MINECRAFT_GAME_ID = 432;
+      const RELEASE_TYPES = { release: [1], beta: [2], alpha: [3], 'release-beta': [2, 1], 'release-beta-alpha': [3, 2, 1] };
+
+      const TEXTS = {
+        th: {
+          brandSub:'Minecraft Java · ตรวจอัปเดตม็อด', privateLabel:'API key อยู่ฝั่ง Backend · ไม่เปิดเผยต่อผู้ใช้', languageSwitch:'ภาษา', metaDescription:'เครื่องมือตรวจหาอัปเดตม็อด Minecraft Java โดย Mattrixthai9911', ogDescription:'ตรวจไฟล์ JAR ของ Minecraft และค้นหาอัปเดตจาก CurseForge',
+          loadingTitle:'กำลังเปิด Mod Scanner Updater', loadingText:'กำลังเตรียมหน้าเว็บและตัวเลือกสำหรับตรวจม็อด…',
+          captchaGateTitle:'ยืนยันว่าเป็นมนุษย์', captchaGateText:'ทำ CAPTCHA ครั้งเดียวเมื่อเปิดเว็บใหม่ หลังจากนั้นระบบจะสร้าง Session ทดแทนให้เองหาก Session หายไป', captchaWaiting:'รอการยืนยัน CAPTCHA…', captchaChecking:'กำลังตรวจ CAPTCHA และสร้างสิทธิ์สำหรับหน้านี้…', captchaReady:'ยืนยันสำเร็จแล้ว กำลังเชื่อมต่อ Backend', captchaFailed:'ยืนยัน CAPTCHA ไม่สำเร็จ กรุณาลองใหม่', captchaNeedSetup:'ยังไม่ได้ตั้งค่า hCaptcha site key และ secret ให้ตรงกัน', captchaSessionLost:'Session หาย ระบบกำลังสร้าง Session ใหม่โดยใช้การยืนยันของหน้านี้…', visitGrantInvalid:'สิทธิ์ของหน้าเว็บนี้หมดอายุหรือใช้ไม่ได้ กรุณา Reload หน้าเว็บเพื่อยืนยัน CAPTCHA ใหม่', sessionRecoveryFailed:'สร้าง Session ใหม่ไม่สำเร็จ ระบบจะลองเชื่อมต่อ Backend อีกครั้ง', captchaProviderNote:'ใช้บริการ hCaptcha · <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">นโยบายความเป็นส่วนตัว</a>', captchaChallengeError:'โหลด CAPTCHA ไม่สำเร็จ ตรวจ site key และการตั้งค่าโดเมนใน hCaptcha', sessionRequired:'ต้องยืนยัน CAPTCHA และสร้าง session ก่อนเรียกใช้งาน backend', sessionCollision:'Session ID ซ้ำ ระบบกำลังสุ่ม ID ใหม่…', modInfoMissing:'ไม่สามารถยืนยันชื่อม็อดอย่างเป็นทางการจาก CurseForge ได้', missingOfficialFileName:'CurseForge ไม่ได้ส่งชื่อไฟล์จริงกลับมา', downloadNotJar:'ผลดาวน์โหลดไม่ใช่ไฟล์ JAR ที่ถูกต้อง', downloadFileMismatch:'ชื่อไฟล์ที่ดาวน์โหลดไม่ตรงกับเวอร์ชันที่แสดงในผลตรวจ',
+          eyebrow:'คลังม็อด · ตัวตรวจอัปเดต', heroTitle:'ดูแลม็อดของคุณ<br><span>ให้เป็นเวอร์ชันล่าสุด</span>',
+          heroDescription:'เลือกเวอร์ชัน Minecraft และ loader อัปโหลดไฟล์ <code>.jar</code> ที่ใช้อยู่ แล้วค้นหาไฟล์ล่าสุดพร้อมดาวน์โหลดแยกไฟล์หรือรวมเป็น <b>mods.zip</b>',
+          stepsAria:'ขั้นตอนการทำงาน', step1:'ตั้งค่าเกม', step2:'อัปโหลดและตรวจ', step3:'ดาวน์โหลด ZIP',
+          settingsTitle:'ตั้งค่าเกม', settingsDesc:'เลือกเวอร์ชันและ loader ที่ต้องการตรวจสอบ', loaderCompatHint:'Loader บางรุ่นอาจยังไม่รองรับ Minecraft เวอร์ชันล่าสุด แม้จะเลือกเวอร์ชันนั้นได้', testBackend:'ทดสอบ Backend', testingBackend:'กำลังตรวจ Backend…', backendTestSuccess:'Backend และ Redis พร้อมใช้งานแล้ว', backendTestFailed:'ทดสอบ Backend ไม่สำเร็จ', backendTestErrorTitle:'ข้อผิดพลาดจากการทดสอบ Backend', backendUnavailableTitle:'เชื่อมต่อ Backend ไม่สำเร็จ', backendUnavailableText:'Mod Scanner Updater ยังติดต่อ Backend หรือบริการที่จำเป็นไม่ได้ จึงพักการตรวจม็อดและดาวน์โหลดไว้ก่อน ลองตรวจการเชื่อมต่อแล้วกดลองใหม่', retryBackend:'ลองเชื่อมต่อใหม่', retryingBackend:'กำลังตรวจการเชื่อมต่อ…', dismissBackend:'ปิดข้อความ', sessionRecoveryFailed:'Session หมดอายุแล้ว กรุณายืนยัน CAPTCHA เพื่อสร้าง Session ใหม่', sessionRecoveryDeviceMismatch:'ไม่สามารถยืนยัน Session เดิมได้ กรุณาสร้าง Session ใหม่', unableToVerify:'ไม่สามารถตรวจสอบได้', selectMinecraftVersion:'กรุณาเลือกเวอร์ชัน Minecraft', versionListHint:'รายการเรียงจาก Minecraft Java Release ล่าสุดลงมาถึง 1.20.1 โดยไม่ต้องโหลดจาก Backend',
+          minecraftVersionLabel:'เวอร์ชัน Minecraft', loaderLabel:'Minecraft loader', currentLoaders:'Loader ที่รองรับ',
+          channelLabel:'ประเภทไฟล์', release:'Release', beta:'Beta', alpha:'Alpha', releaseBeta:'Release + Beta', releaseBetaAlpha:'Release + Beta + Alpha',
+          updatesGroupTitle:'มีอัปเดต', updatesGroupDesc:'เฉพาะม็อดที่พบไฟล์ใหม่กว่าไฟล์ที่อัปโหลด', currentGroupTitle:'เป็นเวอร์ชันล่าสุดอยู่แล้ว', currentGroupDesc:'ม็อดที่ไม่พบไฟล์ใน Channel ที่เลือกซึ่งใหม่กว่าไฟล์ที่อัปโหลด', currentListHint:'กล่องนี้แสดงเฉพาะม็อดที่เป็นเวอร์ชันล่าสุดอยู่แล้ว', noUpdates:'ไม่พบม็อดที่ต้องอัปเดต', noCurrentMods:'ไม่พบม็อดที่เป็นเวอร์ชันล่าสุดอยู่แล้ว', openVersionPage:'เปิดหน้าเวอร์ชันนี้ ↗', searchCurseForge:'ค้นหาบน CurseForge ↗', localIncluded:'รวมไฟล์ JAR ต้นฉบับจากเครื่อง',
+          installedMods:'ไฟล์ม็อดที่มีอยู่', installedModsDesc:'เลือกไฟล์ .jar ได้หลายไฟล์ ระบบจับคู่ด้วย fingerprint ไม่เดาจากชื่อไฟล์อย่างเดียว',
+          uploadTitle:'แตะเพื่อเลือกไฟล์ .jar', uploadDesc:'หรือ drag & drop · รองรับหลายไฟล์ · เลือกเฉพาะ .jar เท่านั้น',
+          noFilesYet:'ยังไม่ได้เลือกไฟล์', checkUpdates:'ตรวจอัปเดต', clearFiles:'ล้างรายการ', preparing:'กำลังเตรียม…',
+          scanResults:'ผลการตรวจ', resultSummaryDefault:'ผลการตรวจจะแสดงที่นี่',           downloadAll:'ดาวน์โหลดทั้งหมด', downloadAllDesc:'รวม JAR ทุกไฟล์ที่เลือก โดยแทนไฟล์ที่พบอัปเดตด้วยเวอร์ชันที่แสดงในผลตรวจ',
+          downloadUpdates:'ดาวน์โหลดเฉพาะอัปเดต', downloadUpdatesDesc:'ดาวน์โหลดเฉพาะไฟล์ที่แสดงว่ามีอัปเดต', modListHint:'รายการอยู่ในกรอบนี้ · เลื่อนขึ้นลงภายในกรอบเพื่อดูม็อดทั้งหมด', unableFetch:'ตรวจสอบไม่ได้', unableGeneric:'ไม่สามารถตรวจสอบได้',
+          unableIntro:'ไฟล์ที่จับคู่หรือหาเวอร์ชันล่าสุดตามเงื่อนไขไม่ได้จะแสดงในกรอบนี้', fineprint:'การดาวน์โหลดขึ้นกับสิทธิ์ของผู้ให้บริการ · API key อยู่ฝั่ง backend · ไฟล์ ZIP ถูกสร้างในหน่วยความจำของเบราว์เซอร์',
+          footerPrivacy:'ไฟล์ JAR เดิมถูกอ่านและคำนวณ fingerprint ในเบราว์เซอร์ หลังผ่าน CAPTCHA จะส่ง session ID และข้อมูลอุปกรณ์พื้นฐานไปยัง backend ส่วนไฟล์ JAR เดิมจะไม่ถูกอัปโหลดขึ้น backend', projectVersionLabel:'เวอร์ชันโปรเจกต์ Client',
+          queueCapacityTitle:'จำนวน Client ที่กำลังทำงานและรอคิว', queueActiveLabel:'Active Queue', queueWaitingLabel:'Waiting Queue', queueHelpTitle:'วิธีอ่านตำแหน่งคิว', queueHelpPosition:'<strong>ตัวเลขหน้า /</strong> คือตำแหน่งของคุณในคิว (1 คือคนถัดไป)', queueHelpTotal:'<strong>ตัวเลขหลัง /</strong> คือจำนวนคนที่กำลังรอคิวทั้งหมด รวมคุณ',
+          checkingButton:'กำลังตรวจ…', queueJoiningButton:'กำลังเข้าคิว…', queueWaitingButton:'รอคิวอยู่ {position}/{total}', queueWaitingStatus:'รอคิวอยู่ {position}/{total}', queueClickToCancel:'แตะปุ่มนี้เพื่อยกเลิกการรอคิว', queueJoinedStatus:'ได้คิวแล้ว กำลังเริ่มตรวจอัปเดต…', queueCancelledStatus:'ยกเลิกการรอคิวแล้ว', queueExpired:'คิวหมดอายุ กรุณากดตรวจอัปเดตอีกครั้ง', queueFull:'คิวเต็มในขณะนี้ กรุณาลองใหม่ภายหลัง', filesRejected:'ข้าม {count} ไฟล์ เพราะอนุญาตเฉพาะนามสกุล .jar', filesAdded:'เพิ่มไฟล์แล้ว {count} รายการ พร้อมตรวจสอบได้',
+          backendRequestFailed:'เรียก Backend ไม่สำเร็จ ตรวจสถานะการ Deploy และการเชื่อมต่อ', httpResponse:'Backend ตอบกลับ HTTP {status}{details}',
+          fingerprintNotFound:'ไม่พบ fingerprint ที่ตรงกันใน CurseForge',
+          selectJarFirst:'กรุณาเลือกไฟล์ .jar อย่างน้อยหนึ่งไฟล์ก่อน', invalidJar:'มีไฟล์ที่ไม่ใช่ .jar อยู่ในรายการ กรุณาเลือกใหม่', readingJars:'กำลังอ่านไฟล์ JAR ในเครื่อง…',
+          fingerprintProgress:'กำลังคำนวณ fingerprint {current}/{total}…', matchingFingerprints:'กำลังจับคู่ {count} fingerprint กับ CurseForge…', matchedFindingLatest:'พบ {count} ไฟล์ที่จับคู่ได้ · กำลังหาไฟล์ล่าสุด…',
+          checkingMods:'กำลังตรวจม็อด {current}/{total}…', noLatestFile:'ไม่พบไฟล์ {version} ที่ตรงกับ {loader} / {channel}', scanComplete:'ตรวจเสร็จ: พบ {successful} รายการ และตรวจไม่ได้ {unable} รายการ',
+          scanFinished:'ตรวจสอบเสร็จแล้ว', scanFailed:'จบการทำงานด้วยข้อผิดพลาด', genericUnknown:'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ', updateAvailable:'มีอัปเดต', upToDate:'เป็นเวอร์ชันล่าสุด',
+          dateUnknown:'ไม่ระบุวันที่', latestAvailable:'เวอร์ชันล่าสุดที่พบ', releaseDate:'วันที่ไฟล์', downloadLatest:'ดาวน์โหลดไฟล์ล่าสุด',
+          downloadStarted:'เริ่มดาวน์โหลด {filename} แล้ว', downloadFailed:'ดาวน์โหลดไฟล์ไม่สำเร็จ', resultsEmpty:'ไม่พบม็อดที่ตรวจสอบได้ในเงื่อนไขนี้ ลองดูสาเหตุในส่วน “ตรวจสอบไม่ได้” ด้านล่าง', noErrors:'ไม่พบข้อผิดพลาด 🎉',
+          downloadNoneUpdates:'ไม่มีม็อดที่พบอัปเดตให้ดาวน์โหลด', downloadNone:'ไม่มีไฟล์เวอร์ชันล่าสุดที่ยืนยันได้สำหรับสร้าง ZIP', preparingDownload:'กำลังเตรียมดาวน์โหลด…',
+          downloadingFiles:'ดาวน์โหลด {current}/{total} ไฟล์…', zipBuild:'กำลังสร้าง mods.zip จาก {count} ไฟล์…', zipProgress:'กำลังสร้าง mods.zip… {percent}%',
+          zipStart:'เริ่มดาวน์โหลด mods.zip แล้ว · {count} ไฟล์', zipSuccess:'สร้าง mods.zip สำเร็จ มี {count} ไฟล์{failed}{skipped}', zipFailedCountSuffix:' · ดาวน์โหลดไม่สำเร็จ {count} รายการ', zipSkippedCountSuffix:' · ข้าม {count} รายการที่ไม่มีเวอร์ชันล่าสุดให้ดาวน์โหลด', zipFailure:'สร้าง ZIP ไม่สำเร็จ',
+          tooManyZip:'มีไฟล์มากเกินกว่ารูปแบบ ZIP แบบนี้รองรับ', tooLargeZip:'ไฟล์ใหญ่เกินข้อจำกัด ZIP32 (4 GB ต่อไฟล์/offset)',
+          downloadAllFailed:'ดาวน์โหลดไฟล์จาก CurseForge ไม่สำเร็จ จึงสร้าง ZIP ไม่ได้',
+          backendDownloadFailed:'เรียก backend เพื่อดาวน์โหลด {filename} ไม่สำเร็จ ตรวจสถานะ backend deployment', downloadHttp:'ดาวน์โหลด {filename} ไม่สำเร็จ (backend HTTP {status}){details}'
+        },
+        en: {
+          brandSub:'Minecraft Java · Mod updates', privateLabel:'API key stays server-side · never exposed', languageSwitch:'Language', metaDescription:'Minecraft Java mod scanner and updater by Mattrixthai9911.', ogDescription:'Scan installed Minecraft JARs and find available CurseForge updates.',
+          loadingTitle:'Starting Mod Scanner Updater', loadingText:'Preparing the interface and mod scanner…',
+          captchaGateTitle:'Verify you are human', captchaGateText:'Complete CAPTCHA once when opening a new page. If the Session disappears later, this page can recreate it automatically.', captchaWaiting:'Waiting for CAPTCHA verification…', captchaChecking:'Verifying CAPTCHA and creating this page’s access grant…', captchaReady:'Verified. Connecting to the backend…', captchaFailed:'CAPTCHA verification failed. Please try again.', captchaNeedSetup:'The hCaptcha site key and secret have not been configured to match.', captchaSessionLost:'The Session disappeared. Recreating it with this page’s existing verification…', visitGrantInvalid:'This page’s access grant expired or is invalid. Reload the page to complete CAPTCHA again.', sessionRecoveryFailed:'Could not recreate the Session. The backend connection will be retried.', captchaProviderNote:'Protected by hCaptcha · <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>', captchaChallengeError:'Could not load the CAPTCHA. Check the hCaptcha site key and allowed domains.', sessionRequired:'Complete the CAPTCHA and create a session before using the backend.', sessionCollision:'Session ID collision. Generating a new ID…', modInfoMissing:'Could not verify the official mod name from CurseForge.', missingOfficialFileName:'CurseForge did not return the official filename.', downloadNotJar:'The download response was not a valid JAR file.', downloadFileMismatch:'The downloaded filename does not match the version shown in the scan results.',
+          eyebrow:'Mod library · Update scanner', heroTitle:'Keep your mods<br><span>up to date.</span>',
+          heroDescription:'Choose a Minecraft version and loader, upload the installed <code>.jar</code> files, find matching latest files, and download individually or as <b>mods.zip</b>.',
+          stepsAria:'Workflow steps', step1:'Game settings', step2:'Upload and scan', step3:'Download ZIP',
+          settingsTitle:'Game configuration', settingsDesc:'Choose the Minecraft version and loader to scan against', loaderCompatHint:'Some loader versions may not support the latest Minecraft release yet, even though it is selectable.', testBackend:'Test backend', testingBackend:'Checking backend…', backendTestSuccess:'Backend and Redis are ready.', backendTestFailed:'Backend test failed', backendTestErrorTitle:'Backend test error', backendUnavailableTitle:'Backend connection failed', backendUnavailableText:'Mod Scanner Updater cannot reach the backend or a required service right now. Mod scanning and downloads are paused until the connection is healthy. Check connectivity and retry.', retryBackend:'Retry connection', retryingBackend:'Checking connection…', dismissBackend:'Dismiss', sessionRecoveryFailed:'The session expired. Complete CAPTCHA to create a new session.', sessionRecoveryDeviceMismatch:'The previous session cannot be verified. Create a new session.', unableToVerify:'Unable to verify', selectMinecraftVersion:'Choose a Minecraft version.', versionListHint:'Versions are ordered from the latest Minecraft Java release down to 1.20.1. No backend version loading is required.',
+          minecraftVersionLabel:'Minecraft version', loaderLabel:'Minecraft loader', currentLoaders:'Supported loaders',
+          channelLabel:'File channel', release:'Release', beta:'Beta', alpha:'Alpha', releaseBeta:'Release + Beta', releaseBetaAlpha:'Release + Beta + Alpha',
+          updatesGroupTitle:'Updates available', updatesGroupDesc:'Only mods with a newer file than the uploaded JAR', currentGroupTitle:'Already up to date', currentGroupDesc:'Mods with no newer file in the selected channels than the uploaded JAR', currentListHint:'This box contains only mods that are already up to date', noUpdates:'No mods need an update', noCurrentMods:'No mods are already up to date', openVersionPage:'Open this version page ↗', searchCurseForge:'Search CurseForge ↗', localIncluded:'Original local JAR included',
+          installedMods:'Your installed mods', installedModsDesc:'Choose multiple .jar files. Matching uses fingerprints, not just file names.',
+          uploadTitle:'Tap to choose .jar files', uploadDesc:'Or drag and drop · Multiple files supported · .jar files only',
+          noFilesYet:'No files selected yet', checkUpdates:'Check updates', clearFiles:'Clear files', preparing:'Preparing…',
+          scanResults:'Scan results', resultSummaryDefault:'Your scan results will appear here',           downloadAll:'Download all', downloadAllDesc:'Include every selected JAR, replacing only mods with an available update using the version shown in the results',
+          downloadUpdates:'Download updates only', downloadUpdatesDesc:'Download only files marked Update available', modListHint:'Results are contained in this box · Scroll inside the box to view all mods', unableFetch:'Unable to fetch', unableGeneric:'Could not check this file.',
+          unableIntro:'Files that could not be matched or had no latest file for these filters are shown here.', fineprint:'Downloads are subject to provider permissions · The API key stays on the backend · ZIP files are created in browser memory.',
+          footerPrivacy:'Original JAR files are read and fingerprinted in your browser. After CAPTCHA verification, the session ID and basic device information are sent to the backend. Original JAR files are not uploaded.', projectVersionLabel:'Client Project Version',
+          queueCapacityTitle:'Clients currently active and waiting', queueActiveLabel:'Active Queue', queueWaitingLabel:'Waiting Queue', queueHelpTitle:'How to read your queue position', queueHelpPosition:'<strong>Number before /</strong> is your position in the queue (1 means you are next).', queueHelpTotal:'<strong>Number after /</strong> is the total number of people waiting, including you.',
+          checkingButton:'Checking…', queueJoiningButton:'Joining queue…', queueWaitingButton:'Waiting in queue {position}/{total}', queueWaitingStatus:'Waiting in queue {position}/{total}', queueClickToCancel:'Click this button to cancel waiting', queueJoinedStatus:'Your turn has started. Checking updates…', queueCancelledStatus:'Queue wait cancelled.', queueExpired:'The queue entry expired. Press Check Updates again.', queueFull:'The update queue is currently full. Please try again later.', filesRejected:'Skipped {count} file(s): only .jar files are allowed.', filesAdded:'Added {count} file(s). Ready to scan.',
+          backendRequestFailed:'Could not reach the backend. Check deployment status and connectivity.', httpResponse:'Backend returned HTTP {status}{details}',
+          fingerprintNotFound:'No matching fingerprint was found on CurseForge.',
+          selectJarFirst:'Choose at least one .jar file first.', invalidJar:'The list contains a non-.jar file. Please choose the files again.', readingJars:'Reading local JAR files…',
+          fingerprintProgress:'Calculating fingerprints {current}/{total}…', matchingFingerprints:'Matching {count} fingerprints with CurseForge…', matchedFindingLatest:'Matched {count} file(s) · Looking for latest files…',
+          checkingMods:'Checking mods {current}/{total}…', noLatestFile:'No {version} file matched {loader} / {channel}', scanComplete:'Scan complete: {successful} result(s), {unable} unable to fetch.',
+          scanFinished:'Scan complete', scanFailed:'Stopped with an error', genericUnknown:'An unknown error occurred.', updateAvailable:'UPDATE AVAILABLE', upToDate:'UP TO DATE',
+          dateUnknown:'Date unknown', latestAvailable:'LATEST AVAILABLE VERSION', releaseDate:'File date', downloadLatest:'Download latest file',
+          downloadStarted:'Started downloading {filename}.', downloadFailed:'Download failed.', resultsEmpty:'No mods matched these conditions. Check the “Unable to fetch” section below.', noErrors:'No errors found 🎉',
+          downloadNoneUpdates:'No updates are available to download.', downloadNone:'No verified latest files are available to build the ZIP.', preparingDownload:'Preparing downloads…',
+          downloadingFiles:'Downloading {current}/{total} file(s)…', zipBuild:'Creating mods.zip from {count} file(s)…', zipProgress:'Creating mods.zip… {percent}%',
+          zipStart:'Started downloading mods.zip · {count} file(s)', zipSuccess:'Created mods.zip with {count} file(s){failed}{skipped}', zipFailedCountSuffix:' · {count} download(s) failed', zipSkippedCountSuffix:' · skipped {count} item(s) with no verified latest file', zipFailure:'Could not create ZIP.',
+          tooManyZip:'Too many files for this ZIP format.', tooLargeZip:'File exceeds the ZIP32 limit (4 GB per file/offset).',
+          downloadAllFailed:'Could not download any file from CurseForge, so the ZIP was not created.',
+          backendDownloadFailed:'Could not ask the backend to download {filename}. Check the backend deployment status.', downloadHttp:'Could not download {filename} (backend HTTP {status}){details}'
+        }
+      };
+      let currentLanguage = 'th';
+      let lastCaptchaState = { key: 'captchaWaiting', type: '' };
+      let backendUnavailableMessageKey = 'backendUnavailableText';
+      try { currentLanguage = window.localStorage.getItem('jarsentry-language') === 'en' ? 'en' : 'th'; } catch { currentLanguage = 'th'; }
+      function t(key, params = {}) {
+        const dict = TEXTS[currentLanguage] || TEXTS.th;
+        const template = dict[key] || TEXTS.en[key] || key;
+        return String(template).replace(/\{(\w+)\}/g, (_, name) => params[name] === undefined ? `{${name}}` : String(params[name]));
+      }
+      function resolveLocalizedMessage(message) {
+        if (typeof message !== 'string' || !message) return null;
+        for (const key of Object.keys(TEXTS.th)) {
+          for (const language of ['th', 'en']) {
+            const template = TEXTS[language][key];
+            if (typeof template !== 'string') continue;
+            if (template === message) return { key, params: {} };
+            const names = [];
+            const escaped = template.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const pattern = escaped.replace(/\\\{(\w+)\\\}/g, (_, name) => { names.push(name); return '(.+?)'; });
+            const match = message.match(new RegExp(`^${pattern}$`, 's'));
+            if (match) {
+              const params = {};
+              names.forEach((name, index) => { params[name] = match[index + 1]; });
+              return { key, params };
+            }
+          }
+        }
+        return null;
+      }
+      function localizedMessage(message) {
+        const resolved = resolveLocalizedMessage(message);
+        return resolved ? t(resolved.key, resolved.params) : String(message || '');
+      }
+      // Keep the upstream API key exclusively in the backend environment variables.
+      // Browser requests use a session created only after server-side CAPTCHA verification.
+      const BACKEND_BASE_URL = 'https://mod-scanner-updater-by-mattrixthai9.vercel.app/';
+      const captchaGate = $('captchaGate');
+      const captchaState = $('captchaState');
+      const HCAPTCHA_SITEKEY = 'f6ac0348-d704-4c2a-b6ba-b47218f0045e';
+      let captchaWidgetId = null;
+      let captchaCreateInProgress = false;
+      let visitGrantToken = null; // In-memory only: lost on reload so a fresh page visit must complete CAPTCHA.
+      let sessionSetupInProgress = false;
+      let sessionRecreationInFlight = null;
+      let scanQueueReacquireInFlight = null;
+      let lastSocketCloseCode = 0;
+      let lastSocketCloseReason = '';
+      let sessionId = null;
+      let sessionActive = false;
+      let sessionSocket = null;
+      let sessionSocketConnecting = null;
+      let socketReconnectTimer = null;
+      let socketReconnectDelay = 1000;
+      let socketGeneration = 0;
+      let backendHealthChecked = false;
+      let backendOperational = false;
+      let healthCheckInFlight = null;
+      let backendFeatureCheckInFlight = null;
+      const gameVersionSelect = $('gameVersion');
+      const loaderSelect = $('loader');
+      const channelSelect = $('channel');
+      const jarInput = $('jarFiles');
+      const checkBtn = $('checkBtn');
+      const clearBtn = $('clearBtn');
+      const liveStatus = $('liveStatus');
+      const statusText = $('statusText');
+      const queueActiveCount = $('queueActiveCount');
+      const queueWaitingCount = $('queueWaitingCount');
+      const progressWrap = $('progressWrap');
+      const progressText = $('progressText');
+      const progressPercent = $('progressPercent');
+      const progressBar = $('progressBar');
+      const progressTrack = progressWrap.querySelector('.progress-track');
+      const appBar = document.querySelector('.topline.app-bar');
+      const floatingProgressDock = $('floatingProgressDock');
+      const floatingProgressText = $('floatingProgressText');
+      const floatingProgressPercent = $('floatingProgressPercent');
+      const floatingProgressTrack = $('floatingProgressTrack');
+      const floatingProgressBar = $('floatingProgressBar');
+      const resultsSection = $('results');
+      const modList = $('modList');
+      const currentList = $('currentList');
+      const errorList = $('errorList');
+      const backendTestErrorPanel = $('backendTestErrorPanel');
+      const backendTestErrorText = $('backendTestErrorText');
+      const downloadAllBtn = $('downloadAllBtn');
+      const downloadUpdatesBtn = $('downloadUpdatesBtn');
+      const testBackendBtn = $('testBackendBtn');
+      const pickedFiles = $('pickedFiles');
+      const uploadZone = $('uploadZone');
+      const backendUnavailableModal = $('backendUnavailableModal');
+      const backendUnavailableMessage = $('backendUnavailableMessage');
+      const retryBackendBtn = $('retryBackendBtn');
+      const dismissBackendBtn = $('dismissBackendBtn');
+
+      let selectedFiles = [];
+      let successfulRows = [];
+      let unableRows = [];
+      const pendingDownloadKeys = new Set();
+      let currentScanToken = 0;
+      let isBusy = false;
+      let checkUpdateFlowActive = false;
+      let progressIntersectionObserver = null;
+      let progressDockResizeObserver = null;
+      let progressDockSyncFrame = 0;
+      let backendTestErrorMessage = '';
+      let isTestingBackend = false;
+      let scanQueueToken = null;
+      let scanQueueStatus = 'idle';
+      let scanQueuePosition = 0;
+      let scanQueueTotal = 0;
+      let scanQueueCancelRequested = false;
+      const scanQueueEventWaiters = new Set();
+      const queueRealtimeReadyWaiters = new Set();
+      let queueRealtimeReady = false;
+      let scanQueueEventVersion = 0;
+
+      let lastStatus = null;
+      let lastProgress = null;
+
+      function applyLanguage(language) {
+        currentLanguage = language === 'en' ? 'en' : 'th';
+        document.documentElement.lang = currentLanguage;
+        const descriptionMeta = document.querySelector('meta[name="description"]');
+        const openGraphDescription = document.querySelector('meta[property="og:description"]');
+        if (descriptionMeta) descriptionMeta.setAttribute('content', t('metaDescription'));
+        if (openGraphDescription) openGraphDescription.setAttribute('content', t('ogDescription'));
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+          const key = element.getAttribute('data-i18n');
+          if (TEXTS[currentLanguage][key] !== undefined) element.textContent = TEXTS[currentLanguage][key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+          const key = element.getAttribute('data-i18n-html');
+          if (TEXTS[currentLanguage][key] !== undefined) element.innerHTML = TEXTS[currentLanguage][key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+          const key = element.getAttribute('data-i18n-placeholder');
+          if (TEXTS[currentLanguage][key] !== undefined) element.setAttribute('placeholder', TEXTS[currentLanguage][key]);
+        });
+        document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+          const key = element.getAttribute('data-i18n-aria-label');
+          if (TEXTS[currentLanguage][key] !== undefined) element.setAttribute('aria-label', TEXTS[currentLanguage][key]);
+        });
+        document.querySelectorAll('[data-i18n-label]').forEach((element) => {
+          const key = element.getAttribute('data-i18n-label');
+          if (TEXTS[currentLanguage][key] !== undefined) element.setAttribute('label', TEXTS[currentLanguage][key]);
+        });
+        $('langTh').classList.toggle('active', currentLanguage === 'th');
+        $('langEn').classList.toggle('active', currentLanguage === 'en');
+        $('langTh').setAttribute('aria-pressed', String(currentLanguage === 'th'));
+        $('langEn').setAttribute('aria-pressed', String(currentLanguage === 'en'));
+        try { window.localStorage.setItem('jarsentry-language', currentLanguage); } catch { /* Language switching still works when storage is unavailable. */ }
+        if (lastStatus && liveStatus.classList.contains('show')) {
+          statusText.textContent = lastStatus.key ? formatStatus(lastStatus.key, lastStatus.params || {}) : localizedMessage(lastStatus.message);
+        }
+        if (lastProgress && progressWrap.classList.contains('show')) renderProgressDisplays();
+        syncProgressDock();
+        if (!backendTestErrorPanel.hidden) backendTestErrorText.textContent = localizedMessage(backendTestErrorMessage);
+        if (lastCaptchaState.key) captchaState.textContent = t(lastCaptchaState.key);
+        if (!backendUnavailableModal.classList.contains('is-hidden')) backendUnavailableMessage.textContent = t(backendUnavailableMessageKey);
+        if (typeof selectedFiles !== 'undefined') renderPickedFiles();
+        if (typeof successfulRows !== 'undefined' && resultsSection.classList.contains('show')) renderResults();
+        testBackendBtn.textContent = isTestingBackend ? t('testingBackend') : t('testBackend');
+        syncBackendControls();
+      }
+
+      function setStatus(message, type = 'info') {
+        const resolved = resolveLocalizedMessage(String(message || ''));
+        lastStatus = resolved ? { key: resolved.key, params: resolved.params, type } : { message: String(message || ''), type };
+        liveStatus.className = `inline-status show${type === 'error' ? ' error' : type === 'success' ? ' success' : ''}`;
+        statusText.textContent = resolved ? t(resolved.key, resolved.params) : String(message || '');
+      }
+      function formatStatus(key, params = {}) {
+        const effective = { ...params };
+        if (key === 'zipSuccess' && Number.isFinite(Number(effective.failedCount))) {
+          const count = Number(effective.failedCount);
+          effective.failed = count ? t('zipFailedCountSuffix', { count }) : '';
+        } else {
+          effective.failed = '';
+        }
+        if (key === 'zipSuccess' && Number.isFinite(Number(effective.skippedCount))) {
+          const count = Number(effective.skippedCount);
+          effective.skipped = count ? t('zipSkippedCountSuffix', { count }) : '';
+        } else {
+          effective.skipped = '';
+        }
+        return t(key, effective);
+      }
+      function setStatusKey(key, params = {}, type = 'info') {
+        lastStatus = { key, params, type };
+        liveStatus.className = `inline-status show${type === 'error' ? ' error' : type === 'success' ? ' success' : ''}`;
+        statusText.textContent = formatStatus(key, params);
+      }
+      function hideStatus() { lastStatus = null; liveStatus.className = 'inline-status'; statusText.textContent = ''; }
+      function renderProgressDisplays() {
+        if (!lastProgress) return;
+        const message = lastProgress.key ? t(lastProgress.key, lastProgress.params || {}) : localizedMessage(lastProgress.message);
+        const indeterminate = lastProgress.indeterminate === true;
+        const percent = Number.isFinite(lastProgress.percent) ? Math.max(0, Math.min(100, Math.round(lastProgress.percent))) : 0;
+        progressText.textContent = message;
+        progressPercent.textContent = indeterminate ? '…' : `${percent}%`;
+        progressTrack.classList.toggle('is-indeterminate', indeterminate);
+        progressBar.style.width = indeterminate ? '38%' : `${percent}%`;
+        floatingProgressText.textContent = message;
+        floatingProgressPercent.textContent = indeterminate ? '…' : `${percent}%`;
+        floatingProgressTrack.classList.toggle('is-indeterminate', indeterminate);
+        floatingProgressBar.style.width = indeterminate ? '38%' : `${percent}%`;
+      }
+      function setProgress(percent, message) {
+        const safe = Math.max(0, Math.min(100, Math.round(percent)));
+        const resolved = resolveLocalizedMessage(String(message || ''));
+        lastProgress = resolved ? { ...resolved, percent: safe, indeterminate: false } : { message: String(message || ''), percent: safe, indeterminate: false };
+        progressWrap.classList.add('show');
+        renderProgressDisplays();
+        syncProgressDock();
+      }
+      function setIndeterminateProgress(message) {
+        const resolved = resolveLocalizedMessage(String(message || ''));
+        lastProgress = resolved ? { ...resolved, percent: null, indeterminate: true } : { message: String(message || ''), percent: null, indeterminate: true };
+        progressWrap.classList.add('show');
+        renderProgressDisplays();
+        syncProgressDock();
+      }
+      function isProgressWrapVisible() {
+        const rect = progressWrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return false;
+        const topBarRect = appBar ? appBar.getBoundingClientRect() : null;
+        const visibleTop = Math.max(0, topBarRect ? topBarRect.bottom : 0);
+        return rect.bottom > visibleTop + 1 && rect.top < window.innerHeight - 1;
+      }
+      function syncProgressDock() {
+        const shouldShow = checkUpdateFlowActive && progressWrap.classList.contains('show') && !isProgressWrapVisible();
+        if (appBar) {
+          const topBarRect = appBar.getBoundingClientRect();
+          floatingProgressDock.style.top = `${Math.max(8, Math.ceil(topBarRect.bottom + 9))}px`;
+        }
+        floatingProgressDock.classList.toggle('show', shouldShow);
+        floatingProgressDock.setAttribute('aria-hidden', String(!shouldShow));
+        floatingProgressDock.setAttribute('aria-live', shouldShow ? 'polite' : 'off');
+        progressWrap.setAttribute('aria-live', shouldShow ? 'off' : 'polite');
+      }
+      function rebuildProgressIntersectionObserver() {
+        if (progressIntersectionObserver) progressIntersectionObserver.disconnect();
+        progressIntersectionObserver = null;
+        if (typeof IntersectionObserver !== 'function') return;
+        const topBarHeight = appBar ? Math.ceil(appBar.getBoundingClientRect().height) + 2 : 2;
+        progressIntersectionObserver = new IntersectionObserver(() => syncProgressDock(), {
+          root: null,
+          rootMargin: `-${topBarHeight}px 0px 0px 0px`,
+          threshold: 0
+        });
+        progressIntersectionObserver.observe(progressWrap);
+      }
+      function scheduleProgressDockSync() {
+        if (progressDockSyncFrame) return;
+        progressDockSyncFrame = window.requestAnimationFrame(() => {
+          progressDockSyncFrame = 0;
+          syncProgressDock();
+        });
+      }
+      function beginCheckUpdateFlow() {
+        checkUpdateFlowActive = true;
+        syncProgressDock();
+      }
+      function finishCheckUpdateFlow() {
+        checkUpdateFlowActive = false;
+        syncProgressDock();
+      }
+      function hideProgress() {
+        lastProgress = null;
+        progressWrap.classList.remove('show');
+        progressTrack.classList.remove('is-indeterminate');
+        floatingProgressTrack.classList.remove('is-indeterminate');
+        progressBar.style.width = '0%';
+        floatingProgressBar.style.width = '0%';
+        progressPercent.textContent = '0%';
+        floatingProgressPercent.textContent = '0%';
+        progressText.textContent = '';
+        floatingProgressText.textContent = '';
+        syncProgressDock();
+      }
+      function backendFeaturesAvailable() {
+        return Boolean(typeof WebSocket !== 'undefined' && backendHealthChecked && backendOperational && sessionActive && sessionId && sessionSocket && sessionSocket.readyState === WebSocket.OPEN);
+      }
+      function syncBackendControls() {
+        const available = backendFeaturesAvailable();
+        const queueWaiting = scanQueueStatus === 'waiting';
+        const queueJoining = scanQueueStatus === 'joining';
+        const queuePending = queueWaiting || queueJoining;
+        const backendActionPending = isTestingBackend || queuePending;
+        testBackendBtn.disabled = isBusy || backendActionPending || !available;
+        clearBtn.disabled = isBusy || queuePending;
+        jarInput.disabled = isBusy || queuePending;
+        gameVersionSelect.disabled = isBusy || queuePending;
+        loaderSelect.disabled = isBusy || queuePending;
+        channelSelect.disabled = isBusy || queuePending;
+        checkBtn.disabled = queueWaiting ? isBusy : (isBusy || queueJoining || !available || selectedFiles.length === 0 || !gameVersionSelect.value);
+        downloadAllBtn.disabled = isBusy || queuePending || !available || !getDownloadableRows(false).length;
+        downloadUpdatesBtn.disabled = isBusy || queuePending || !available || !getDownloadableRows(true).length;
+        if (queueWaiting) {
+          checkBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${t('queueWaitingButton', { position: scanQueuePosition, total: scanQueueTotal })}</span>`;
+          checkBtn.title = t('queueClickToCancel');
+        } else if (queueJoining) {
+          checkBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${t('queueJoiningButton')}</span>`;
+          checkBtn.title = '';
+        } else if (isBusy) {
+          checkBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${t('checkingButton')}</span>`;
+          checkBtn.title = '';
+        } else {
+          checkBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${t('checkUpdates')}</span>`;
+          checkBtn.title = '';
+        }
+      }
+      function setBusy(busy) {
+        isBusy = busy;
+        syncBackendControls();
+      }
+      function bytesLabel(bytes) {
+        if (!Number.isFinite(bytes)) return '';
+        const units = ['B','KB','MB','GB']; let value = bytes; let index = 0;
+        while (value >= 1024 && index < units.length - 1) { value /= 1024; index++; }
+        return `${value >= 10 || index === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[index]}`;
+      }
+      function renderPickedFiles() {
+        pickedFiles.replaceChildren();
+        if (!selectedFiles.length) {
+          const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = t('noFilesYet'); pickedFiles.append(hint);
+        } else {
+          selectedFiles.forEach((file) => {
+            const pill = document.createElement('span'); pill.className = 'file-pill';
+            const dot = document.createElement('b'); dot.textContent = 'JAR';
+            const name = document.createElement('span'); name.className = 'filename'; name.textContent = displayUploadedFileName(file.name);
+            const size = document.createElement('span'); size.style.color = '#8fa1b0'; size.textContent = bytesLabel(file.size);
+            pill.append(dot, name, size); pickedFiles.append(pill);
+          });
+        }
+        if (!isBusy) syncBackendControls();
+      }
+      function selectFiles(fileList) {
+        const incoming = Array.from(fileList || []);
+        const valid = incoming.filter((file) => file.name.toLowerCase().endsWith('.jar'));
+        const rejected = incoming.length - valid.length;
+        const seen = new Set(selectedFiles.map((file) => `${file.name}:${file.size}:${file.lastModified}`));
+        valid.forEach((file) => {
+          const key = `${file.name}:${file.size}:${file.lastModified}`;
+          if (!seen.has(key)) { selectedFiles.push(file); seen.add(key); }
+        });
+        renderPickedFiles();
+        if (rejected > 0) setStatusKey('filesRejected', { count: rejected }, 'error');
+        else if (valid.length > 0) setStatusKey('filesAdded', { count: selectedFiles.length }, 'success');
+        if (selectedFiles.length) { resultsSection.classList.remove('show'); }
+        jarInput.value = '';
+      }
+
+      function getBackendConfig() {
+        if (!sessionActive || !sessionId) throw new Error(t('sessionRequired'));
+        if (!backendOperational) throw new Error(t('backendUnavailableText'));
+        return { baseUrl: BACKEND_BASE_URL.replace(/\/+$/, ''), sessionId };
+      }
+
+      function makeSessionId() {
+        const bytes = new Uint8Array(16);
+        if (!window.crypto || typeof window.crypto.getRandomValues !== 'function') throw new Error('Secure random generation is unavailable in this browser.');
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+      }
+
+
+      async function sessionRequest(payload) {
+        const response = await fetch(`${BACKEND_BASE_URL.replace(/\/+$/, '')}/api/bridge?action=session`, {
+          method: 'POST', mode: 'cors', cache: 'no-store', credentials: 'omit',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const raw = await response.text();
+        let body = {};
+        try { body = raw ? JSON.parse(raw) : {}; } catch { body = { error: raw }; }
+        return { response, body };
+      }
+
+      function setCaptchaState(key, type = '') {
+        const keyExists = Object.prototype.hasOwnProperty.call(TEXTS.th, key) || Object.prototype.hasOwnProperty.call(TEXTS.en, key);
+        lastCaptchaState = { key: keyExists ? key : 'captchaFailed', type };
+        captchaState.textContent = t(lastCaptchaState.key);
+        captchaState.className = `captcha-state${type ? ` ${type}` : ''}`;
+      }
+
+      function showBackendUnavailable(message) {
+        backendOperational = false;
+        const matchingKey = Object.keys(TEXTS.th).find((key) => TEXTS.th[key] === message || TEXTS.en[key] === message);
+        backendUnavailableMessageKey = matchingKey || 'backendUnavailableText';
+        backendUnavailableMessage.textContent = t(backendUnavailableMessageKey);
+        backendUnavailableModal.classList.remove('is-hidden');
+        syncBackendControls();
+      }
+      function hideBackendUnavailable() {
+        backendUnavailableModal.classList.add('is-hidden');
+        syncBackendControls();
+      }
+      function updateQueueCapacityUi(message) {
+        const queues = message && message.queues;
+        if (!queues || typeof queues !== 'object') return;
+        const active = Number(queues.active);
+        const waiting = Number(queues.waiting);
+        if (Number.isFinite(active) && active >= 0) queueActiveCount.textContent = String(Math.floor(active));
+        if (Number.isFinite(waiting) && waiting >= 0) queueWaitingCount.textContent = String(Math.floor(waiting));
+      }
+
+      function handleQueueSocketMessage(event) {
+        if (event.currentTarget !== sessionSocket) return;
+        let message;
+        try { message = JSON.parse(event.data); } catch { return; }
+        if (!message) return;
+        if (message.type === 'session-ready') return;
+        if (message.type === 'queue-ready') {
+          queueRealtimeReady = true;
+          for (const resolve of queueRealtimeReadyWaiters) resolve(true);
+          queueRealtimeReadyWaiters.clear();
+          return;
+        }
+        if (message.type !== 'queue-status') return;
+        updateQueueCapacityUi(message);
+        if (message.status === 'idle') {
+          if ((scanQueueStatus === 'waiting' || scanQueueStatus === 'running') && !scanQueueCancelRequested) {
+            scanQueueEventVersion++;
+            scanQueueToken = null;
+            scanQueueStatus = 'idle';
+            scanQueuePosition = 0;
+            scanQueueTotal = 0;
+            setStatusKey('queueExpired', {}, 'error');
+            syncBackendControls();
+          }
+        } else {
+          scanQueueEventVersion++;
+          try { updateScanQueueUi(message); }
+          catch (error) {
+            console.warn('[ModScannerUpdater] Invalid queue event:', error);
+          }
+        }
+        notifyQueueEventWaiters();
+      }
+
+      function notifyQueueEventWaiters() {
+        for (const resolve of scanQueueEventWaiters) resolve();
+        scanQueueEventWaiters.clear();
+      }
+
+      function waitForQueueEvent() {
+        return new Promise((resolve) => scanQueueEventWaiters.add(resolve));
+      }
+
+      function waitForQueueRealtimeReady() {
+        if (queueRealtimeReady && sessionSocket && sessionSocket.readyState === WebSocket.OPEN) return Promise.resolve(true);
+        return new Promise((resolve) => {
+          const finish = (ready) => {
+            window.clearTimeout(timeout);
+            queueRealtimeReadyWaiters.delete(finish);
+            resolve(ready);
+          };
+          const timeout = window.setTimeout(() => finish(false), 8000);
+          queueRealtimeReadyWaiters.add(finish);
+        });
+      }
+
+      function getWebSocketUrl(id) {
+        const url = new URL('/api/ws', BACKEND_BASE_URL);
+        url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+        url.searchParams.set('sessionId', id);
+        return url.toString();
+      }
+      function stopSocketReconnect() {
+        if (socketReconnectTimer !== null) window.clearTimeout(socketReconnectTimer);
+        socketReconnectTimer = null;
+      }
+      function clearExpiredSessionState() {
+        const oldSocket = sessionSocket;
+        socketGeneration++;
+        stopSocketReconnect();
+        sessionSocket = null;
+        sessionSocketConnecting = null;
+        sessionActive = false;
+        sessionId = null;
+        backendOperational = false;
+        scanQueueToken = null;
+        scanQueueStatus = 'idle';
+        scanQueuePosition = 0;
+        scanQueueTotal = 0;
+        scanQueueCancelRequested = false;
+        queueRealtimeReady = false;
+        notifyQueueEventWaiters();
+        syncBackendControls();
+        if (oldSocket && oldSocket.readyState < WebSocket.CLOSING) {
+          try { oldSocket.close(1000, 'SESSION_EXPIRED'); } catch { /* The expired socket is no longer used. */ }
+        }
+      }
+
+      async function createSessionUsingVisitGrant(grantToken) {
+        if (!grantToken) throw new Error(t('visitGrantInvalid'));
+        sessionSetupInProgress = true;
+        try {
+          let candidateId = makeSessionId();
+          for (let attempt = 0; attempt < 6; attempt++) {
+            const result = await sessionRequest({ type: 'create', sessionId: candidateId, visitGrant: grantToken });
+            const response = result.response;
+            const body = result.body;
+            if (response.status === 409 && body.code === 'SESSION_ID_EXISTS') {
+              candidateId = makeSessionId();
+              continue;
+            }
+            if (!response.ok || body.status !== 'created' || body.sessionId !== candidateId) {
+              if (body.code === 'VISIT_GRANT_INVALID' || body.code === 'VISIT_GRANT_REQUIRED') throw new Error(t('visitGrantInvalid'));
+              throw new Error(body.error || t('sessionRecoveryFailed'));
+            }
+            sessionId = body.sessionId;
+            sessionActive = true;
+            const connected = await connectSessionSocket();
+            if (connected && sessionSocket && sessionSocket.readyState === WebSocket.OPEN && sessionSocket.sessionReady) {
+              captchaGate.classList.add('is-hidden');
+              socketReconnectDelay = 1000;
+              syncBackendControls();
+              return true;
+            }
+            if (lastSocketCloseCode === 4401 || lastSocketCloseReason === 'SESSION_MISSING') {
+              clearExpiredSessionState();
+              candidateId = makeSessionId();
+              continue;
+            }
+            backendOperational = false;
+            showBackendUnavailable(t('backendUnavailableText'));
+            return false;
+          }
+          throw new Error(t('sessionRecoveryFailed'));
+        } finally {
+          sessionSetupInProgress = false;
+        }
+      }
+
+      function requireFreshSessionAfterExpiry() {
+        if (sessionRecreationInFlight) return sessionRecreationInFlight;
+        const recovery = (async () => {
+          clearExpiredSessionState();
+          if (!visitGrantToken) {
+            // This should only occur for a legacy page or an invalidated grant. Do not pop a new CAPTCHA mid-visit.
+            setStatusKey('visitGrantInvalid', {}, 'error');
+            showBackendUnavailable(t('visitGrantInvalid'));
+            return false;
+          }
+          try {
+            setCaptchaState('captchaSessionLost');
+            const created = await createSessionUsingVisitGrant(visitGrantToken);
+            if (!created) return false;
+            const healthy = await checkBackendHealth(true);
+            if (!healthy) return false;
+            setCaptchaState('captchaReady', 'success');
+            console.info('[ModScannerUpdater] Expired Session recreated from the in-memory page-visit grant. CAPTCHA was not shown again.');
+            return true;
+          } catch (error) {
+            console.error('[ModScannerUpdater] Automatic Session recreation failed:', error && error.name ? error.name : 'UnknownError');
+            const message = error && error.message ? error.message : t('sessionRecoveryFailed');
+            if (message === t('visitGrantInvalid')) setStatusKey('visitGrantInvalid', {}, 'error');
+            showBackendUnavailable(message);
+            return false;
+          }
+        })();
+        const trackedRecovery = recovery.finally(() => { if (sessionRecreationInFlight === trackedRecovery) sessionRecreationInFlight = null; });
+        sessionRecreationInFlight = trackedRecovery;
+        return trackedRecovery;
+      }
+
+      function scheduleSocketReconnect() {
+        if (!sessionActive || !sessionId || socketReconnectTimer !== null) return;
+        const delay = socketReconnectDelay;
+        socketReconnectDelay = Math.min(socketReconnectDelay * 2, 30000);
+        socketReconnectTimer = window.setTimeout(async () => {
+          socketReconnectTimer = null;
+          if (!sessionActive || !sessionId) return;
+          const opened = await connectSessionSocket();
+          if (!opened && sessionActive) showBackendUnavailable(t('backendUnavailableText'));
+        }, delay);
+      }
+
+      async function connectSessionSocket() {
+        if (!sessionActive || !sessionId) return false;
+        if (sessionSocket && sessionSocket.readyState === WebSocket.OPEN && sessionSocket.sessionReady) return true;
+        if (sessionSocketConnecting) return sessionSocketConnecting;
+        stopSocketReconnect();
+        const mySessionId = sessionId;
+        const generation = ++socketGeneration;
+        lastSocketCloseCode = 0;
+        lastSocketCloseReason = '';
+        queueRealtimeReady = false;
+        const pending = new Promise((resolve) => {
+          let settled = false;
+          let handshakeTimer = null;
+          const finish = (value) => {
+            if (settled) return;
+            settled = true;
+            if (handshakeTimer !== null) window.clearTimeout(handshakeTimer);
+            resolve(value);
+          };
+          let socket;
+          try { socket = new WebSocket(getWebSocketUrl(mySessionId)); }
+          catch (error) {
+            console.error('[ModScannerUpdater] WebSocket creation failed:', error);
+            finish(false);
+            return;
+          }
+          sessionSocket = socket;
+          socket.addEventListener('message', handleQueueSocketMessage);
+          socket.addEventListener('message', (event) => {
+            let message;
+            try { message = JSON.parse(event.data); } catch { return; }
+            if (!message || message.type !== 'session-ready') return;
+            if (message.status !== 'alive' || message.sessionId !== mySessionId) {
+              finish(false);
+              try { socket.close(4401, 'SESSION_MISSING'); } catch { /* The backend rejected the Session. */ }
+              return;
+            }
+            if (generation !== socketGeneration || sessionId !== mySessionId) {
+              try { socket.close(1000, 'SESSION_REPLACED'); } catch { /* Ignore stale socket. */ }
+              finish(false);
+              return;
+            }
+            socket.sessionReady = true;
+            socketReconnectDelay = 1000;
+            notifyQueueEventWaiters();
+            console.info('[ModScannerUpdater] Session WebSocket connected and Hello was accepted. No periodic Ping/Pong is used.');
+            finish(true);
+            syncBackendControls();
+            if (backendHealthChecked) window.setTimeout(() => { checkBackendHealth(true); }, 0);
+          });
+          socket.addEventListener('open', () => {
+            if (generation !== socketGeneration || sessionId !== mySessionId) {
+              try { socket.close(1000, 'SESSION_REPLACED'); } catch { /* Ignore stale socket. */ }
+              finish(false);
+              return;
+            }
+            try {
+              socket.send(JSON.stringify({ type: 'Hello', sessionId: mySessionId }));
+            } catch {
+              finish(false);
+              try { socket.close(); } catch { /* Socket will be reconnected by the close handler. */ }
+              return;
+            }
+            handshakeTimer = window.setTimeout(() => {
+              if (!socket.sessionReady) {
+                finish(false);
+                try { socket.close(4001, 'HELLO_TIMEOUT'); } catch { /* Reconnect path handles this. */ }
+              }
+            }, 8000);
+          });
+          socket.addEventListener('error', () => finish(false));
+          socket.addEventListener('close', (event) => {
+            if (handshakeTimer !== null) window.clearTimeout(handshakeTimer);
+            if (generation !== socketGeneration) return;
+            queueRealtimeReady = false;
+            lastSocketCloseCode = event.code;
+            lastSocketCloseReason = event.reason;
+            if (sessionSocket === socket) sessionSocket = null;
+            if (!settled) finish(false);
+            if (!sessionActive) return;
+            backendOperational = false;
+            syncBackendControls();
+            socket.closeCode = event.code;
+            socket.closeReason = event.reason;
+            if (event.code === 4401 || event.reason === 'SESSION_MISSING') {
+              if (!sessionSetupInProgress) requireFreshSessionAfterExpiry();
+              return;
+            }
+            scheduleSocketReconnect();
+          });
+        });
+        sessionSocketConnecting = pending;
+        const result = await pending;
+        if (sessionSocketConnecting === pending) sessionSocketConnecting = null;
+        return result;
+      }
+
+      async function createSessionFromCaptcha(captchaToken) {
+        if (captchaCreateInProgress) return;
+        captchaCreateInProgress = true;
+        setCaptchaState('captchaChecking');
+        try {
+          const verified = await sessionRequest({ type: 'verify', captchaToken });
+          if (!verified.response.ok || verified.body.status !== 'verified' || typeof verified.body.visitGrant !== 'string') {
+            if (verified.body.code === 'CAPTCHA_NOT_CONFIGURED') throw new Error(t('captchaNeedSetup'));
+            throw new Error(verified.body.error || t('captchaFailed'));
+          }
+          // Keep the grant only in this page's JavaScript memory. Reloading the page requires CAPTCHA again.
+          visitGrantToken = verified.body.visitGrant;
+          const created = await createSessionUsingVisitGrant(visitGrantToken);
+          if (!created) {
+            // The CAPTCHA and page grant are already valid. Do not leave the CAPTCHA gate
+            // blocking the Retry control when only the Session/WebSocket setup failed.
+            captchaGate.classList.add('is-hidden');
+            setCaptchaState('sessionRecoveryFailed', 'error');
+            showBackendUnavailable(t('sessionRecoveryFailed'));
+            return;
+          }
+          setCaptchaState('captchaReady', 'success');
+          console.info('[ModScannerUpdater] CAPTCHA passed, page-visit grant issued, Session created, and Hello accepted.');
+          await checkBackendHealth(true);
+        } catch (error) {
+          console.error('[ModScannerUpdater] CAPTCHA/session creation failed:', error);
+          const suppliedMessage = error && error.message ? error.message : '';
+          if (visitGrantToken) {
+            // CAPTCHA has already been completed for this page. A temporary Session/Redis failure
+            // must not make the user solve another challenge; keep the grant and offer Retry.
+            captchaGate.classList.add('is-hidden');
+            const grantStateKey = suppliedMessage === t('visitGrantInvalid') ? 'visitGrantInvalid' : 'sessionRecoveryFailed';
+            setCaptchaState(grantStateKey, 'error');
+            showBackendUnavailable(suppliedMessage || t('sessionRecoveryFailed'));
+          } else {
+            const stateKey = suppliedMessage === t('captchaNeedSetup') ? 'captchaNeedSetup' : 'captchaFailed';
+            setCaptchaState(stateKey, 'error');
+            if (window.hcaptcha && captchaWidgetId !== null) {
+              try { window.hcaptcha.reset(captchaWidgetId); } catch { /* The message remains visible if reset is unavailable. */ }
+            }
+          }
+        } finally {
+          captchaCreateInProgress = false;
+        }
+      }
+
+      async function verifyBackendCapabilities() {
+        if (backendFeatureCheckInFlight) return backendFeatureCheckInFlight;
+        const task = (async () => {
+          const socketConnected = await connectSessionSocket();
+          if (!socketConnected) throw new Error(t('backendUnavailableText'));
+          const realtimeReady = await waitForQueueRealtimeReady();
+          if (!realtimeReady) throw new Error(t('backendUnavailableText'));
+          return true;
+        })();
+        backendFeatureCheckInFlight = task;
+        try { return await task; }
+        finally { if (backendFeatureCheckInFlight === task) backendFeatureCheckInFlight = null; }
+      }
+
+      async function checkBackendHealth(verifySessionSocket = false) {
+        if (healthCheckInFlight) {
+          const pending = healthCheckInFlight;
+          const healthy = await pending;
+          if (!healthy || !verifySessionSocket || !sessionActive) return healthy;
+          try {
+            await verifyBackendCapabilities();
+            backendHealthChecked = true;
+            backendOperational = true;
+            hideBackendUnavailable();
+            syncBackendControls();
+            hideBackendTestError();
+            return true;
+          } catch (error) {
+            backendHealthChecked = true;
+            backendOperational = false;
+            showBackendUnavailable(error && error.message ? error.message : t('backendUnavailableText'));
+            return false;
+          }
+        }
+        const task = (async () => {
+          try {
+            const response = await fetch(`${BACKEND_BASE_URL.replace(/\/+$/, '')}/api/bridge?action=health`, {
+              method: 'GET', mode: 'cors', cache: 'no-store', credentials: 'omit',
+              headers: { 'Accept': 'application/json' }
+            });
+            const raw = await response.text();
+            let body = {};
+            try { body = raw ? JSON.parse(raw) : {}; } catch { body = {}; }
+            if (!response.ok || body.status !== 'ok') {
+              const details = body.code ? ` (${body.code})` : '';
+              throw new Error(t('httpResponse', { status: response.status, details }));
+            }
+            backendHealthChecked = true;
+            backendOperational = true;
+            if (verifySessionSocket && sessionActive) await verifyBackendCapabilities();
+            backendHealthChecked = true;
+            backendOperational = true;
+            hideBackendUnavailable();
+            syncBackendControls();
+            if (verifySessionSocket) {
+              hideBackendTestError();
+              console.info('[ModScannerUpdater] Automatic backend health check passed.');
+            }
+            return true;
+          } catch (error) {
+            backendHealthChecked = true;
+            backendOperational = false;
+            syncBackendControls();
+            const message = error && error.message ? error.message : t('backendUnavailableText');
+            showBackendUnavailable(message);
+            console.error('[ModScannerUpdater] Backend health check failed:', error && error.name ? error.name : 'NetworkError');
+            return false;
+          }
+        })();
+        healthCheckInFlight = task;
+        const result = await task;
+        if (healthCheckInFlight === task) healthCheckInFlight = null;
+        return result;
+      }
+
+      async function apiRequest(path, options = {}, action = 'mod-data', retryCount = 0, preserveEnvelope = false) {
+        if (!sessionActive || !sessionId) {
+          const recovered = await requireFreshSessionAfterExpiry();
+          if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+        }
+        const config = getBackendConfig();
+        const headers = {
+          'Accept': 'application/json',
+          'x-session-id': config.sessionId,
+          ...(action === 'mod-data' && scanQueueToken ? { 'x-queue-token': scanQueueToken } : {}),
+          ...(options.headers || {})
+        };
+        if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+        const params = new URLSearchParams(action === 'mod-data' ? { action, path } : { action });
+        const route = `${config.baseUrl}/api/bridge?${params.toString()}`;
+        let response;
+        try {
+          response = await fetch(route, { ...options, headers, mode: 'cors', cache: 'no-store', credentials: 'omit' });
+        } catch (error) {
+          throw new Error(t('backendRequestFailed'));
+        }
+        const raw = await response.text();
+        let body = {};
+        try { body = raw ? JSON.parse(raw) : {}; } catch { body = { message: raw }; }
+        if (!response.ok) {
+          console.error('[ModScannerUpdater] API request failed:', response.status, body.code || body.error || body.message || 'UnknownError');
+          if (body.code === 'SESSION_MISSING' && retryCount < 1) {
+            const recovered = await requireFreshSessionAfterExpiry();
+            if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+            if (action === 'mod-data') {
+              const admitted = await reacquireScanQueueAfterSessionRecovery();
+              if (!admitted) throw new Error(t('queueExpired'));
+            }
+            return apiRequest(path, options, action, retryCount + 1, preserveEnvelope);
+          }
+          if (body.code === 'QUEUE_SLOT_EXPIRED' || body.code === 'QUEUE_SLOT_REQUIRED') {
+            if (action !== 'mod-data') throw new Error(t('backendRequestFailed'));
+            await acquireScanQueue();
+            return apiRequest(path, options, action);
+          }
+          const details = body.code ? ` (${body.code})` : '';
+          throw new Error(t('httpResponse', { status: response.status, details }));
+        }
+        if (preserveEnvelope) return body;
+        return body && Object.prototype.hasOwnProperty.call(body, 'data') ? body.data : body;
+      }
+
+      function showBackendTestError(message) {
+        backendTestErrorMessage = String(message || t('backendTestFailed'));
+        backendTestErrorText.textContent = backendTestErrorMessage;
+        backendTestErrorPanel.hidden = false;
+      }
+      function hideBackendTestError() {
+        backendTestErrorMessage = '';
+        backendTestErrorText.textContent = '';
+        backendTestErrorPanel.hidden = true;
+      }
+
+      async function testBackend() {
+        if (isBusy || isTestingBackend) return;
+        isTestingBackend = true;
+        syncBackendControls();
+        testBackendBtn.textContent = t('testingBackend');
+        hideStatus();
+        try {
+          const healthy = await checkBackendHealth(false);
+          if (!healthy) throw new Error(t('backendUnavailableText'));
+          hideBackendTestError();
+          setStatusKey('backendTestSuccess', {}, 'success');
+        } catch (error) {
+          console.error('[ModScannerUpdater] Backend readiness test failed:', error);
+          const message = error && error.message ? error.message : t('backendTestFailed');
+          showBackendTestError(message);
+          setStatus(message, 'error');
+        } finally {
+          isTestingBackend = false;
+          testBackendBtn.textContent = t('testBackend');
+          syncBackendControls();
+        }
+      }
+
+      function murmur2(bytes) {
+        const m = 0x5bd1e995;
+        let h = (1 ^ bytes.length) >>> 0;
+        let index = 0;
+        let remaining = bytes.length;
+        while (remaining >= 4) {
+          let k = (bytes[index] & 0xff) | ((bytes[index + 1] & 0xff) << 8) | ((bytes[index + 2] & 0xff) << 16) | ((bytes[index + 3] & 0xff) << 24);
+          k = Math.imul(k, m);
+          k ^= k >>> 24;
+          k = Math.imul(k, m);
+          h = Math.imul(h, m);
+          h ^= k;
+          index += 4;
+          remaining -= 4;
+        }
+        if (remaining === 3) h ^= (bytes[index + 2] & 0xff) << 16;
+        if (remaining >= 2) h ^= (bytes[index + 1] & 0xff) << 8;
+        if (remaining >= 1) { h ^= bytes[index] & 0xff; h = Math.imul(h, m); }
+        h ^= h >>> 13;
+        h = Math.imul(h, m);
+        h ^= h >>> 15;
+        return h >>> 0;
+      }
+
+      async function fingerprintFile(file) {
+        const raw = new Uint8Array(await file.arrayBuffer());
+        let write = 0;
+        for (let read = 0; read < raw.length; read++) {
+          const byte = raw[read];
+          if (byte !== 9 && byte !== 10 && byte !== 13 && byte !== 32) raw[write++] = byte;
+        }
+        return murmur2(raw.subarray(0, write));
+      }
+
+      async function mapLimit(items, limit, mapper) {
+        const output = new Array(items.length);
+        let next = 0;
+        const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+          while (true) {
+            const index = next++;
+            if (index >= items.length) break;
+            output[index] = await mapper(items[index], index);
+          }
+        });
+        await Promise.all(workers);
+        return output;
+      }
+
+      function normalizeHash(value) {
+        if (value === null || value === undefined || value === '') return null;
+        const number = Number(value);
+        return Number.isFinite(number) ? (number >>> 0) : null;
+      }
+      function filesRepresentSameJar(left, right) {
+        if (!left || !right) return false;
+        const leftId = Number(left.id);
+        const rightId = Number(right.id);
+        if (Number.isFinite(leftId) && leftId > 0 && leftId === rightId) return true;
+        const leftFingerprint = normalizeHash(left.fileFingerprint);
+        const rightFingerprint = normalizeHash(right.fileFingerprint);
+        return leftFingerprint !== null && rightFingerprint !== null && leftFingerprint === rightFingerprint;
+      }
+      function matchForFingerprint(matches, fingerprint) {
+        const expected = normalizeHash(fingerprint);
+        return matches.find((match) => {
+          const file = match && match.file;
+          const possible = [file && file.fileFingerprint, ...(Array.isArray(file && file.modules) ? file.modules.map((module) => module.fingerprint) : []), ...(Array.isArray(match && match.fingerprints) ? match.fingerprints : [])];
+          return possible.some((candidate) => normalizeHash(candidate) === expected);
+        }) || null;
+      }
+      function sanitizeFileName(name) {
+        return String(name || 'mod.jar').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '_').replace(/^\.+$/, 'mod.jar');
+      }
+      function displayUploadedFileName(name) {
+        // Preserve the user's uploaded filename without changing its displayed label.
+        return sanitizeFileName(name);
+      }
+      function getProjectWebsiteUrl(modInfo) {
+        const raw = modInfo && modInfo.links && modInfo.links.websiteUrl;
+        if (typeof raw !== 'string' || !raw) return '';
+        try {
+          const url = new URL(raw);
+          if (!['www.curseforge.com', 'curseforge.com'].includes(url.hostname.toLowerCase())) return '';
+          if (url.protocol !== 'https:' || !url.pathname.startsWith('/minecraft/')) return '';
+          let pathname = url.pathname.replace(/\/+$/, '');
+          pathname = pathname.replace(/\/files\/\d+$/, '');
+          return `https://www.curseforge.com${pathname}`;
+        } catch {
+          return '';
+        }
+      }
+      function versionPageUrl(row, fileId) {
+        const id = fileId || (row.latestFile && row.latestFile.id) || (row.currentFile && row.currentFile.id);
+        if (row.projectUrl && id) return `${row.projectUrl}/files/${encodeURIComponent(String(id))}`;
+        const query = String((row.modInfo && row.modInfo.name) || row.modName || (row.sourceFile && row.sourceFile.name) || 'Minecraft mod').replace(/\.jar$/i, '');
+        return `https://www.curseforge.com/minecraft/search?search=${encodeURIComponent(query)}`;
+      }
+      async function fetchModInfo(modId) {
+        const response = await apiRequest(`/mods/${encodeURIComponent(String(modId))}`);
+        if (!response || typeof response !== 'object' || !response.id) throw new Error(t('modInfoMissing'));
+        return response;
+      }
+      function fileVersionList(file) { return Array.isArray(file && file.gameVersions) ? file.gameVersions.map(String) : []; }
+      function compareCurseForgeFileOrder(left, right) {
+        if (!left || !right) return null;
+        const leftDate = Date.parse(left.fileDate || '');
+        const rightDate = Date.parse(right.fileDate || '');
+        if (Number.isFinite(leftDate) && Number.isFinite(rightDate) && leftDate !== rightDate) {
+          return leftDate > rightDate ? 1 : -1;
+        }
+        // File ID is a deterministic fallback when dates are missing or identical.
+        const leftIdText = String(left.id ?? '');
+        const rightIdText = String(right.id ?? '');
+        if (/^\d+$/.test(leftIdText) && /^\d+$/.test(rightIdText)) {
+          const leftId = BigInt(leftIdText);
+          const rightId = BigInt(rightIdText);
+          if (leftId !== rightId) return leftId > rightId ? 1 : -1;
+        }
+        return 0;
+      }
+      function isNewerCurseForgeFile(candidate, installed) {
+        if (!candidate || !installed) return null;
+        if (filesRepresentSameJar(candidate, installed)) return false;
+        const comparison = compareCurseForgeFileOrder(candidate, installed);
+        return comparison === null || comparison === 0 ? null : comparison > 0;
+      }
+      function sortFilesNewestFirst(files) {
+        return [...files].sort((a, b) => -compareCurseForgeFileOrder(a, b));
+      }
+      function mapReleaseLabel(type) { return ({ 1: 'Release', 2: 'Beta', 3: 'Alpha' })[Number(type)] || 'Unknown channel'; }
+
+      async function fetchLatestForMod(modId, version, loader) {
+        const pageSize = 50;
+        const wantedTypes = RELEASE_TYPES[channelSelect.value] || [1];
+        const files = [];
+        let index = 0;
+        let totalCount = 10000;
+        while (index < totalCount && index < 10000) {
+          const params = new URLSearchParams({ gameVersion: version, modLoaderType: String(loader), index: String(index), pageSize: String(pageSize) });
+          const page = await apiRequest(`/mods/${encodeURIComponent(modId)}/files?${params.toString()}`, {}, 'mod-data', 0, true);
+          const pageFiles = Array.isArray(page && page.data) ? page.data : [];
+          if (!pageFiles.length) break;
+          files.push(...pageFiles);
+          const reportedTotal = Number(page && page.pagination && page.pagination.totalCount);
+          if (Number.isFinite(reportedTotal) && reportedTotal >= 0) totalCount = Math.min(10000, reportedTotal);
+          index += pageFiles.length;
+          const foundTypes = new Set(files.filter((file) => file && file.isAvailable !== false && fileVersionList(file).includes(version)).map((file) => Number(file.releaseType)));
+          // CurseForge's Get Mod Files listing is newest-first. Continue paging until each requested channel
+          // has appeared, so a page containing only recent Alpha/Beta files cannot hide the latest Release.
+          if (wantedTypes.every((releaseType) => foundTypes.has(releaseType))) break;
+          if (pageFiles.length < pageSize) break;
+        }
+        const filtered = sortFilesNewestFirst(files.filter((file) => file && file.isAvailable !== false && wantedTypes.includes(Number(file.releaseType)) && fileVersionList(file).includes(version)));
+        // Keep one newest file per requested channel, in the user's selected channel priority order.
+        return wantedTypes.map((releaseType) => filtered.find((file) => Number(file.releaseType) === releaseType) || null).filter(Boolean);
+      }
+
+      async function scanQueueRequest(payload, retryCount = 0) {
+        if (!sessionActive || !sessionId) {
+          const recovered = await requireFreshSessionAfterExpiry();
+          if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+        }
+        const config = getBackendConfig();
+        let response;
+        try {
+          response = await fetch(`${config.baseUrl}/api/bridge?action=queue`, {
+            method: 'POST', mode: 'cors', cache: 'no-store', credentials: 'omit',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'x-session-id': config.sessionId },
+            body: JSON.stringify(payload)
+          });
+        } catch {
+          throw new Error(t('backendRequestFailed'));
+        }
+        const raw = await response.text();
+        let body = {};
+        try { body = raw ? JSON.parse(raw) : {}; } catch { body = {}; }
+        if (!response.ok && body.code === 'SESSION_MISSING' && retryCount < 1) {
+          const recovered = await requireFreshSessionAfterExpiry();
+          if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+          if (payload.type === 'release') return { status: 'released' };
+          return scanQueueRequest(payload, retryCount + 1);
+        }
+        if (!response.ok) {
+          if (body.code === 'QUEUE_ENTRY_EXPIRED') throw new Error(t('queueExpired'));
+          if (body.code === 'QUEUE_FULL') throw new Error(t('queueFull'));
+          throw new Error(body.error || t('backendRequestFailed'));
+        }
+        if (typeof body.queueToken === 'string') scanQueueToken = body.queueToken;
+        return body;
+      }
+
+      function updateScanQueueUi(result) {
+        if (result && typeof result.queueToken === 'string') scanQueueToken = result.queueToken;
+        if (result.status === 'waiting') {
+          scanQueueStatus = 'waiting';
+          scanQueuePosition = Math.max(1, Number(result.position) || 1);
+          scanQueueTotal = Math.max(scanQueuePosition, Number(result.total) || scanQueuePosition);
+          const statusKey = 'queueWaitingStatus';
+          const statusParams = { position: scanQueuePosition, total: scanQueueTotal };
+          setStatusKey(statusKey, statusParams, 'info');
+          if (checkUpdateFlowActive) setIndeterminateProgress(t(statusKey, statusParams));
+        } else if (result.status === 'active') {
+          scanQueueStatus = 'running';
+          scanQueuePosition = 0;
+          scanQueueTotal = 0;
+          setStatusKey('queueJoinedStatus', {}, 'info');
+          const queueProgressKeys = ['queueJoiningButton', 'queueWaitingStatus', 'queueJoinedStatus'];
+          if (checkUpdateFlowActive && lastProgress && lastProgress.indeterminate && queueProgressKeys.includes(lastProgress.key)) {
+            setIndeterminateProgress(t('queueJoinedStatus'));
+          }
+        } else {
+          throw new Error(t('queueExpired'));
+        }
+        syncBackendControls();
+      }
+
+      async function acquireScanQueue() {
+        const previousQueueToken = scanQueueToken;
+        scanQueueToken = null;
+        if (previousQueueToken) {
+          try { await scanQueueRequest({ type: 'release', queueToken: previousQueueToken }); }
+          catch (error) { console.warn('[ModScannerUpdater] Previous queue slot cleanup failed:', error); }
+        }
+        scanQueueCancelRequested = false;
+        scanQueueStatus = 'joining';
+        scanQueuePosition = 0;
+        scanQueueTotal = 0;
+        if (checkUpdateFlowActive) setIndeterminateProgress(t('queueJoiningButton'));
+        syncBackendControls();
+        const eventVersionBeforeJoin = scanQueueEventVersion;
+        const joined = await scanQueueRequest({ type: 'join', requestId: makeSessionId() });
+        if (scanQueueCancelRequested) {
+          const cancelledToken = scanQueueToken;
+          scanQueueToken = null;
+          scanQueueStatus = 'idle';
+          if (cancelledToken) {
+            try { await scanQueueRequest({ type: 'release', queueToken: cancelledToken }); }
+            catch (error) { console.warn('[ModScannerUpdater] Queue cancellation cleanup failed:', error); }
+          }
+          return false;
+        }
+        if (scanQueueEventVersion === eventVersionBeforeJoin) updateScanQueueUi(joined);
+        while (scanQueueStatus === 'waiting') {
+          if (scanQueueCancelRequested) return false;
+          await waitForQueueEvent();
+          if (scanQueueCancelRequested) return false;
+        }
+        return scanQueueStatus === 'running' && Boolean(scanQueueToken);
+      }
+
+      async function reacquireScanQueueAfterSessionRecovery() {
+        if (scanQueueReacquireInFlight) return scanQueueReacquireInFlight;
+        const task = acquireScanQueue();
+        const tracked = task.finally(() => { if (scanQueueReacquireInFlight === tracked) scanQueueReacquireInFlight = null; });
+        scanQueueReacquireInFlight = tracked;
+        return tracked;
+      }
+
+      async function cancelScanQueue() {
+        scanQueueCancelRequested = true;
+        notifyQueueEventWaiters();
+        const token = scanQueueToken;
+        scanQueueToken = null;
+        scanQueueStatus = 'idle';
+        scanQueuePosition = 0;
+        scanQueueTotal = 0;
+        syncBackendControls();
+        if (token) {
+          try { await scanQueueRequest({ type: 'release', queueToken: token }); }
+          catch (error) { console.warn('[ModScannerUpdater] Queue cancellation cleanup failed:', error); }
+        }
+        setStatusKey('queueCancelledStatus', {}, 'info');
+      }
+
+      async function releaseScanQueue() {
+        const token = scanQueueToken;
+        scanQueueToken = null;
+        scanQueueStatus = 'idle';
+        scanQueuePosition = 0;
+        scanQueueTotal = 0;
+        scanQueueCancelRequested = false;
+        syncBackendControls();
+        if (token) {
+          try { await scanQueueRequest({ type: 'release', queueToken: token }); }
+          catch (error) { console.warn('[ModScannerUpdater] Queue release failed; backend lease cleanup will recover it:', error); }
+        }
+      }
+
+      async function scanMods() {
+        if (scanQueueStatus === 'waiting') {
+          await cancelScanQueue();
+          setProgress(0, t('queueCancelledStatus'));
+          return;
+        }
+        if (isBusy || scanQueueStatus !== 'idle') return;
+        if (!gameVersionSelect.value) { setStatusKey('selectMinecraftVersion', {}, 'error'); return; }
+        if (!selectedFiles.length) { setStatusKey('selectJarFirst', {}, 'error'); return; }
+        if (selectedFiles.some((file) => !file.name.toLowerCase().endsWith('.jar'))) { setStatusKey('invalidJar', {}, 'error'); return; }
+
+        const token = ++currentScanToken;
+        successfulRows = []; unableRows = [];
+        resultsSection.classList.remove('show'); modList.replaceChildren(); errorList.replaceChildren();
+        beginCheckUpdateFlow();
+        hideStatus();
+        setIndeterminateProgress(t('queueJoiningButton'));
+        const version = gameVersionSelect.value;
+        const loader = loaderSelect.value;
+        const releaseNames = channelSelect.options[channelSelect.selectedIndex].textContent;
+        try {
+          const admitted = await acquireScanQueue();
+          if (!admitted || token !== currentScanToken) {
+            if (token === currentScanToken) {
+              setProgress(0, t(scanQueueCancelRequested ? 'queueCancelledStatus' : 'queueExpired'));
+            }
+            return;
+          }
+          setBusy(true); setProgress(2, t('readingJars'));
+          const fingerprints = await mapLimit(selectedFiles, 3, async (file, index) => {
+            setProgress(3 + ((index + 1) / selectedFiles.length) * 22, t('fingerprintProgress', { current: index + 1, total: selectedFiles.length }));
+            return { file, fingerprint: await fingerprintFile(file) };
+          });
+          if (token !== currentScanToken) return;
+          const uniqueFingerprints = Array.from(new Set(fingerprints.map((entry) => entry.fingerprint)));
+          setProgress(28, t('matchingFingerprints', { count: uniqueFingerprints.length }));
+          const matchingData = await apiRequest('/fingerprints/' + MINECRAFT_GAME_ID, {
+            method: 'POST',
+            body: JSON.stringify({ fingerprints: uniqueFingerprints })
+          });
+          if (token !== currentScanToken) return;
+          const exactMatches = Array.isArray(matchingData && matchingData.exactMatches) ? matchingData.exactMatches : [];
+          const matchedEntries = [];
+          const unmatchedEntries = [];
+          fingerprints.forEach((entry) => {
+            const match = matchForFingerprint(exactMatches, entry.fingerprint);
+            if (match && match.file && match.file.modId) matchedEntries.push({ ...entry, match, matchedFile: match.file });
+            else unmatchedEntries.push({ file: entry.file, reasonKey: 'fingerprintNotFound' });
+          });
+          unableRows.push(...unmatchedEntries);
+
+          const uniqueMods = new Map();
+          matchedEntries.forEach((entry) => {
+            const modId = String(entry.matchedFile.modId);
+            if (!uniqueMods.has(modId)) uniqueMods.set(modId, { modId, match: entry.match, matchedFile: entry.matchedFile, entries: [] });
+            uniqueMods.get(modId).entries.push(entry);
+          });
+          const modGroups = Array.from(uniqueMods.values());
+          let completed = 0;
+          setProgress(34, t('matchedFindingLatest', { count: matchedEntries.length }));
+          const latestResults = await mapLimit(modGroups, 5, async (group) => {
+            const [latestAttempt, modInfoAttempt] = await Promise.allSettled([
+              fetchLatestForMod(group.modId, version, loader),
+              fetchModInfo(group.modId)
+            ]);
+            completed++;
+            setProgress(34 + (completed / Math.max(1, modGroups.length)) * 56, t('checkingMods', { current: completed, total: modGroups.length }));
+            const latest = latestAttempt.status === 'fulfilled' ? latestAttempt.value : null;
+            const error = latestAttempt.status === 'rejected' ? (latestAttempt.reason && latestAttempt.reason.message ? latestAttempt.reason.message : t('backendRequestFailed')) : null;
+            const modInfo = modInfoAttempt.status === 'fulfilled' ? modInfoAttempt.value : null;
+            const projectUrl = getProjectWebsiteUrl(modInfo);
+            if (modInfoAttempt.status === 'rejected') console.warn('[ModScannerUpdater] Could not load the project URL for mod', group.modId, modInfoAttempt.reason);
+            return { group, latest, error, modInfo, projectUrl };
+          });
+          if (token !== currentScanToken) return;
+
+          latestResults.forEach(({ group, latest, error, modInfo, projectUrl }) => {
+            if (error) {
+              group.entries.forEach((entry) => unableRows.push({ file: entry.file, reason: error, modId: group.modId, modName: modInfo && modInfo.name, projectUrl, currentFile: entry.matchedFile, fileId: entry.matchedFile && entry.matchedFile.id }));
+              return;
+            }
+            if (!modInfo || typeof modInfo.name !== 'string' || !modInfo.name.trim()) {
+              group.entries.forEach((entry) => unableRows.push({ file: entry.file, reasonKey: 'modInfoMissing', modId: group.modId, projectUrl, currentFile: entry.matchedFile, fileId: entry.matchedFile && entry.matchedFile.id }));
+              return;
+            }
+            if (!latest.length) {
+              group.entries.forEach((entry) => unableRows.push({ file: entry.file, reasonKey: 'unableToVerify', modId: group.modId, modName: modInfo.name, projectUrl, currentFile: entry.matchedFile, fileId: entry.matchedFile && entry.matchedFile.id }));
+              return;
+            }
+            const missingNames = latest.filter((item) => typeof item.fileName !== 'string' || !item.fileName.trim());
+            if (missingNames.length) {
+              group.entries.forEach((entry) => unableRows.push({ file: entry.file, reasonKey: 'missingOfficialFileName', modId: group.modId, modName: modInfo.name, projectUrl, currentFile: entry.matchedFile, fileId: entry.matchedFile && entry.matchedFile.id }));
+            }
+            const validLatest = latest.filter((item) => typeof item.fileName === 'string' && item.fileName.trim());
+            if (!validLatest.length) return;
+            group.entries.forEach((entry) => {
+              const currentFile = entry.matchedFile;
+              validLatest.forEach((latestFile) => {
+                const isUpdate = isNewerCurseForgeFile(latestFile, currentFile);
+                if (isUpdate === null) {
+                  unableRows.push({ file: entry.file, reasonKey: 'unableToVerify', modId: group.modId, modName: modInfo.name, projectUrl, currentFile, fileId: currentFile && currentFile.id });
+                  return;
+                }
+                successfulRows.push({
+                  key: `${entry.file.name}::${group.modId}::${latestFile.id}`,
+                  sourceFile: entry.file,
+                  sourceFingerprint: entry.fingerprint,
+                  modId: group.modId,
+                  currentFile,
+                  latestFile,
+                  modInfo,
+                  projectUrl,
+                  modName: modInfo.name,
+                  isUpdate,
+                  version,
+                  loader,
+                  channel: mapReleaseLabel(latestFile.releaseType)
+                });
+              });
+            });
+          });
+          successfulRows.sort((a, b) => Number(b.isUpdate) - Number(a.isUpdate) || a.modName.localeCompare(b.modName));
+          renderResults();
+          setProgress(100, t('scanFinished'));
+          setStatusKey('scanComplete', { successful: successfulRows.length, unable: unableRows.length }, 'success');
+        } catch (error) {
+          if (token !== currentScanToken) return;
+          const reason = error && error.message ? error.message : t('genericUnknown');
+          unableRows = selectedFiles.map((file) => ({ file, reason }));
+          successfulRows = [];
+          renderResults();
+          setStatus(reason, 'error');
+          setProgress(100, t('scanFailed'));
+        } finally {
+          await releaseScanQueue();
+          if (token === currentScanToken) {
+            setBusy(false);
+            finishCheckUpdateFlow();
+          }
+        }
+      }
+
+      function loaderName(value) {
+        const option = Array.from(loaderSelect.options).find((item) => item.value === String(value));
+        return option ? option.textContent.trim() : String(value);
+      }
+      function hasVerifiedLatestFile(row) {
+        const modId = String(row && row.modId !== undefined ? row.modId : '');
+        const fileId = String(row && row.latestFile && row.latestFile.id !== undefined ? row.latestFile.id : '');
+        const fileName = row && row.latestFile && typeof row.latestFile.fileName === 'string' ? row.latestFile.fileName.trim() : '';
+        return /^\d{1,16}$/.test(modId) && /^\d{1,16}$/.test(fileId) && /\.jar$/i.test(fileName);
+      }
+      function getDownloadableRows(onlyUpdates) {
+        const channelPriority = (RELEASE_TYPES[channelSelect.value] || [1]).map((type) => mapReleaseLabel(type));
+        const sortedRows = successfulRows.filter((row) => channelPriority.includes(row.channel)).sort((a, b) => channelPriority.indexOf(a.channel) - channelPriority.indexOf(b.channel));
+        if (onlyUpdates) {
+          const seenBySourceFile = new Map();
+          // Update Only includes every distinct Update Available row shown in the client,
+          // while respecting only the channels selected by the user during the scan.
+          return sortedRows.filter((row) => row.isUpdate && hasVerifiedLatestFile(row)).filter((row) => {
+            let seen = seenBySourceFile.get(row.sourceFile);
+            if (!seen) { seen = new Set(); seenBySourceFile.set(row.sourceFile, seen); }
+            const id = `${row.modId}:${row.latestFile.id}`;
+            if (seen.has(id)) return false;
+            seen.add(id);
+            return true;
+          });
+        }
+
+        // Download All always creates exactly one ZIP entry for every uploaded JAR.
+        // If that JAR has an Update Available result, use the first matching result
+        // in the selected channel priority. Otherwise retain the original local JAR,
+        // including unmatched or unverifiable files.
+        const preferredUpdateBySourceFile = new Map();
+        sortedRows.filter((row) => row.isUpdate && hasVerifiedLatestFile(row)).forEach((row) => {
+          if (!preferredUpdateBySourceFile.has(row.sourceFile)) preferredUpdateBySourceFile.set(row.sourceFile, row);
+        });
+        return selectedFiles.map((file) => preferredUpdateBySourceFile.get(file) || {
+          sourceFile: file,
+          isUpdate: false,
+          localOriginal: true
+        });
+      }
+      function displayFileName(row) {
+        const officialName = row && row.latestFile && row.latestFile.fileName;
+        if (typeof officialName !== 'string' || !officialName.trim()) throw new Error(t('missingOfficialFileName'));
+        if (!/\.jar$/i.test(officialName.trim())) throw new Error(t('downloadNotJar'));
+        return sanitizeFileName(officialName);
+      }
+      function makeUniqueArchiveName(name, usedNames) {
+        const safe = sanitizeFileName(name);
+        if (!usedNames.has(safe.toLowerCase())) {
+          usedNames.add(safe.toLowerCase());
+          return safe;
+        }
+        const dot = safe.toLowerCase().endsWith('.jar') ? safe.length - 4 : safe.length;
+        const base = safe.slice(0, dot);
+        const extension = safe.slice(dot);
+        let number = 2;
+        let candidate = `${base}-${number}${extension}`;
+        while (usedNames.has(candidate.toLowerCase())) candidate = `${base}-${++number}${extension}`;
+        usedNames.add(candidate.toLowerCase());
+        return candidate;
+      }
+      function groupSuccessfulRows(rows) {
+        const byFile = new Map();
+        rows.forEach((row) => {
+          let byMod = byFile.get(row.sourceFile);
+          if (!byMod) { byMod = new Map(); byFile.set(row.sourceFile, byMod); }
+          let group = byMod.get(row.modId);
+          if (!group) { group = []; byMod.set(row.modId, group); }
+          group.push(row);
+        });
+        return Array.from(byFile.values()).flatMap((byMod) => Array.from(byMod.values()).map((group) => group));
+      }
+      function createModCard(rows) {
+        const sortedRows = [...rows].sort((a, b) => {
+          const channelPriority = (RELEASE_TYPES[channelSelect.value] || [1]).map((type) => mapReleaseLabel(type));
+          return channelPriority.indexOf(a.channel) - channelPriority.indexOf(b.channel);
+        });
+        // An update card must contain update rows only. If Beta is already current
+        // but Release has a newer file, show Release and omit the current Beta row.
+        const hasUpdate = sortedRows.some((item) => item.isUpdate);
+        const orderedRows = hasUpdate ? sortedRows.filter((item) => item.isUpdate) : sortedRows;
+        const row = orderedRows[0];
+        const card = document.createElement('article'); card.className = 'mod-card'; card.style.animationDelay = `${Math.min(modList.children.length, 12) * 38}ms`; 
+        const main = document.createElement('div'); main.className = 'mod-main';
+        const titleRow = document.createElement('div'); titleRow.className = 'mod-title-row';
+        const title = document.createElement('a'); title.className = 'mod-title mod-title-link'; title.textContent = row.modInfo.name;
+        title.href = versionPageUrl(row, row.latestFile && row.latestFile.id);
+        title.target = '_blank'; title.rel = 'noopener noreferrer';
+        const badge = document.createElement('span'); badge.className = `status-badge ${hasUpdate ? 'update' : 'current'}`; badge.textContent = hasUpdate ? t('updateAvailable') : t('upToDate');
+        titleRow.append(title, badge);
+        const meta = document.createElement('div'); meta.className = 'mod-meta';
+        meta.textContent = `${row.version} · ${loaderName(row.loader)} · ${orderedRows.map((item) => item.channel).join(' + ')}`;
+        const currentFile = document.createElement('div'); currentFile.className = 'current-file-line';
+        const currentName = document.createElement('span'); currentName.textContent = displayUploadedFileName(row.sourceFile.name);
+        currentFile.append(currentName);
+        const latestList = document.createElement('div'); latestList.className = 'latest-file-list';
+        orderedRows.forEach((item) => {
+          const latestBox = document.createElement('div'); latestBox.className = 'latest-file-box';
+          const latestLabel = document.createElement('div'); latestLabel.className = 'latest-file-label';
+          const star = document.createElement('span'); star.className = 'latest-file-star'; star.textContent = '★';
+          const labelText = document.createElement('span'); labelText.textContent = `${t('latestAvailable')} · ${item.channel}`;
+          const status = document.createElement('span'); status.className = `channel-status ${item.isUpdate ? 'update' : 'current'}`; status.textContent = item.isUpdate ? t('updateAvailable') : t('upToDate');
+          latestLabel.append(star, labelText, status);
+          const latestName = document.createElement('div'); latestName.className = 'latest-file-name'; latestName.textContent = displayFileName(item);
+          const latestDate = item.latestFile.fileDate ? new Date(item.latestFile.fileDate).toLocaleDateString(currentLanguage === 'th' ? 'th-TH' : 'en-US') : t('dateUnknown');
+          const latestMeta = document.createElement('div'); latestMeta.className = 'latest-file-meta'; latestMeta.textContent = `${t('releaseDate')}: ${latestDate} · ${item.channel}`;
+          const actions = document.createElement('div'); actions.className = 'latest-file-actions';
+          const versionLink = document.createElement('a'); versionLink.className = 'mod-version-link'; versionLink.href = versionPageUrl(item, item.latestFile && item.latestFile.id); versionLink.target = '_blank'; versionLink.rel = 'noopener noreferrer'; versionLink.textContent = item.projectUrl ? t('openVersionPage') : t('searchCurseForge');
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'mod-download';
+          const downloadKey = String(item.key || `${item.modId}:${item.latestFile && item.latestFile.id}`);
+          button.disabled = pendingDownloadKeys.has(downloadKey);
+          button.textContent = button.disabled ? t('preparing') : t('downloadLatest');
+          button.addEventListener('click', async () => {
+            if (pendingDownloadKeys.has(downloadKey)) return;
+            pendingDownloadKeys.add(downloadKey);
+            button.disabled = true; button.textContent = t('preparing');
+            try {
+              const blob = await downloadFileBlob(item);
+              saveBlob(blob, sanitizeFileName(item.verifiedDownloadName || displayFileName(item)));
+              setStatusKey('downloadStarted', { filename: item.verifiedDownloadName || displayFileName(item) }, 'success');
+            } catch (error) { setStatus(error.message || t('downloadFailed'), 'error'); }
+            finally {
+              pendingDownloadKeys.delete(downloadKey);
+              if (resultsSection.classList.contains('show')) renderResults();
+            }
+          });
+          actions.append(versionLink, button);
+          latestBox.append(latestLabel, latestName, latestMeta, actions);
+          latestList.append(latestBox);
+        });
+        main.append(titleRow, meta, currentFile, latestList);
+        card.append(main);
+        return card;
+      }
+      function renderResults() {
+        resultsSection.classList.add('show');
+        modList.replaceChildren(); currentList.replaceChildren(); errorList.replaceChildren();
+        const allGroups = groupSuccessfulRows(successfulRows);
+        const updateGroups = allGroups.filter((group) => group.some((row) => row.isUpdate));
+        const currentGroups = allGroups.filter((group) => group.every((row) => !row.isUpdate));
+        $('resultSummary').textContent = `${t('minecraftVersionLabel')}: ${gameVersionSelect.value} · ${loaderName(loaderSelect.value)} · ${channelSelect.options[channelSelect.selectedIndex].textContent}`;
+        $('summaryChip').textContent = currentLanguage === 'th' ? `${selectedFiles.length} ไฟล์` : `${selectedFiles.length} files`;
+        $('updateCount').textContent = String(updateGroups.length);
+        $('currentCount').textContent = String(currentGroups.length);
+        const addEmpty = (target, message) => {
+          const empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = message; target.append(empty);
+        };
+        if (!updateGroups.length) addEmpty(modList, t('noUpdates'));
+        else updateGroups.forEach((group) => modList.append(createModCard(group)));
+        if (!currentGroups.length) addEmpty(currentList, t('noCurrentMods'));
+        else currentGroups.forEach((group) => currentList.append(createModCard(group)));
+        $('unableCount').textContent = String(unableRows.length);
+        if (!unableRows.length) {
+          const none = document.createElement('span'); none.className = 'file-pill'; none.textContent = t('noErrors'); errorList.append(none);
+        } else {
+          unableRows.forEach((row) => {
+            const chip = document.createElement('div'); chip.className = 'error-chip';
+            const name = document.createElement('a'); name.className = 'error-name error-name-link';
+            name.textContent = displayUploadedFileName(row.file ? row.file.name : 'Unknown JAR');
+            name.href = versionPageUrl({ sourceFile: row.file, projectUrl: row.projectUrl, currentFile: row.currentFile, modName: row.modName }, row.fileId || (row.currentFile && row.currentFile.id));
+            name.target = '_blank'; name.rel = 'noopener noreferrer';
+            const reason = document.createElement('span'); reason.className = 'error-reason'; reason.textContent = row.reasonKey ? t(row.reasonKey, row.reasonParams || {}) : localizedMessage(row.reason || t('unableGeneric'));
+            chip.append(name, reason); errorList.append(chip);
+          });
+        }
+        syncBackendControls();
+      }
+
+      async function downloadFileBlob(row, retryCount = 0) {
+        if (!sessionActive || !sessionId) {
+          const recovered = await requireFreshSessionAfterExpiry();
+          if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+        }
+        if (!hasVerifiedLatestFile(row)) throw new Error(t('missingOfficialFileName'));
+        const config = getBackendConfig();
+        const params = new URLSearchParams({ action: 'download', modId: String(row.modId), fileId: String(row.latestFile.id) });
+        const route = `${config.baseUrl}/api/bridge?${params.toString()}`;
+        let response;
+        try {
+          response = await fetch(route, {
+            method: 'GET', mode: 'cors', cache: 'no-store', credentials: 'omit',
+            headers: { 'Accept': 'application/java-archive, application/json', 'x-session-id': config.sessionId }
+          });
+        } catch (error) {
+          throw new Error(t('backendDownloadFailed', { filename: displayFileName(row) }));
+        }
+        if (!response.ok) {
+          const raw = await response.text();
+          let info = {};
+          try { info = raw ? JSON.parse(raw) : {}; } catch { info = { message: raw }; }
+          console.error('[ModScannerUpdater] Download request failed:', response.status, info.code || info.error || info.message || 'UnknownError');
+          if (info.code === 'SESSION_MISSING' && retryCount < 1) {
+            const recovered = await requireFreshSessionAfterExpiry();
+            if (!recovered) throw new Error(t('sessionRecoveryFailed'));
+            return downloadFileBlob(row, retryCount + 1);
+          }
+          throw new Error(t('downloadFailed'));
+        }
+        const disposition = response.headers.get('Content-Disposition') || '';
+        const encodedFilename = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+        const plainFilename = disposition.match(/filename="([^"]+)"/i);
+        if (encodedFilename) {
+          try { row.verifiedDownloadName = decodeURIComponent(encodedFilename[1]); }
+          catch { row.verifiedDownloadName = displayFileName(row); }
+        } else if (plainFilename) {
+          row.verifiedDownloadName = plainFilename[1];
+        } else {
+          row.verifiedDownloadName = displayFileName(row);
+        }
+        const blob = await response.blob();
+        const signature = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
+        if (signature.length < 4 || signature[0] !== 0x50 || signature[1] !== 0x4b) {
+          throw new Error(t('downloadNotJar'));
+        }
+        return blob;
+      }
+
+      function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ bytes[i]) & 0xff];
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+      const CRC32_TABLE = (() => {
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          table[n] = c >>> 0;
+        }
+        return table;
+      })();
+      function dosDateTime(date = new Date()) {
+        const year = Math.max(1980, date.getFullYear());
+        return {
+          time: ((date.getHours() & 31) << 11) | ((date.getMinutes() & 63) << 5) | (Math.floor(date.getSeconds() / 2) & 31),
+          date: (((year - 1980) & 127) << 9) | (((date.getMonth() + 1) & 15) << 5) | (date.getDate() & 31)
+        };
+      }
+      async function buildStoredZip(entries, onProgress = () => {}) {
+        if (entries.length > 65535) throw new Error(t('tooManyZip'));
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let localOffset = 0;
+        let centralSize = 0;
+        const timestamp = dosDateTime();
+        const estimatedSize = entries.reduce((total, entry) => total + Number(entry.blob && entry.blob.size || 0) + encoder.encode(entry.name).byteLength * 2 + 76, 22);
+        if (!Number.isSafeInteger(estimatedSize) || estimatedSize > 0xffffffff) throw new Error(t('tooLargeZip'));
+        for (let index = 0; index < entries.length; index++) {
+          const entry = entries[index];
+          const nameBytes = encoder.encode(entry.name);
+          const size = entry.blob.size;
+          if (size > 0xffffffff || localOffset > 0xffffffff) throw new Error(t('tooLargeZip'));
+          const dataBuffer = await entry.blob.arrayBuffer();
+          const dataBytes = new Uint8Array(dataBuffer);
+          const crc = crc32(dataBytes);
+          const localHeader = new Uint8Array(30 + nameBytes.length);
+          const localView = new DataView(localHeader.buffer);
+          localView.setUint32(0, 0x04034b50, true);
+          localView.setUint16(4, 20, true);
+          localView.setUint16(6, 0x0800, true);
+          localView.setUint16(8, 0, true);
+          localView.setUint16(10, timestamp.time, true);
+          localView.setUint16(12, timestamp.date, true);
+          localView.setUint32(14, crc, true);
+          localView.setUint32(18, size, true);
+          localView.setUint32(22, size, true);
+          localView.setUint16(26, nameBytes.length, true);
+          localView.setUint16(28, 0, true);
+          localHeader.set(nameBytes, 30);
+          localParts.push(localHeader, entry.blob);
+
+          const centralHeader = new Uint8Array(46 + nameBytes.length);
+          const centralView = new DataView(centralHeader.buffer);
+          centralView.setUint32(0, 0x02014b50, true);
+          centralView.setUint16(4, 20, true);
+          centralView.setUint16(6, 20, true);
+          centralView.setUint16(8, 0x0800, true);
+          centralView.setUint16(10, 0, true);
+          centralView.setUint16(12, timestamp.time, true);
+          centralView.setUint16(14, timestamp.date, true);
+          centralView.setUint32(16, crc, true);
+          centralView.setUint32(20, size, true);
+          centralView.setUint32(24, size, true);
+          centralView.setUint16(28, nameBytes.length, true);
+          centralView.setUint16(30, 0, true);
+          centralView.setUint16(32, 0, true);
+          centralView.setUint16(34, 0, true);
+          centralView.setUint16(36, 0, true);
+          centralView.setUint32(38, 0, true);
+          centralView.setUint32(42, localOffset, true);
+          centralHeader.set(nameBytes, 46);
+          centralParts.push(centralHeader);
+          centralSize += centralHeader.byteLength;
+          localOffset += localHeader.byteLength + size;
+          if (localOffset > 0xffffffff || centralSize > 0xffffffff) throw new Error(t('tooLargeZip'));
+          onProgress((index + 1) / entries.length * 100);
+        }
+        const end = new Uint8Array(22);
+        const endView = new DataView(end.buffer);
+        endView.setUint32(0, 0x06054b50, true);
+        endView.setUint16(4, 0, true);
+        endView.setUint16(6, 0, true);
+        endView.setUint16(8, entries.length, true);
+        endView.setUint16(10, entries.length, true);
+        endView.setUint32(12, centralSize, true);
+        endView.setUint32(16, localOffset, true);
+        endView.setUint16(20, 0, true);
+        if (localOffset + centralSize + end.byteLength > 0xffffffff) throw new Error(t('tooLargeZip'));
+        return new Blob([...localParts, ...centralParts, end], { type: 'application/zip' });
+      }
+      function saveBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url; anchor.download = filename; anchor.style.display = 'none';
+        document.body.append(anchor); anchor.click(); anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+      async function downloadZip(onlyUpdates) {
+        if (isBusy) return;
+        const rows = getDownloadableRows(onlyUpdates);
+        if (!rows.length) {
+          setStatusKey(onlyUpdates ? 'downloadNoneUpdates' : 'downloadNone', {}, 'error');
+          return;
+        }
+
+        setBusy(true); setProgress(0, t('preparingDownload')); hideStatus();
+        let complete = 0;
+        const failures = [];
+        const usedNames = new Set();
+        try {
+          const prepared = await mapLimit(rows, 4, async (row) => {
+            try {
+              let blob;
+              let name;
+              if (!onlyUpdates && row.localOriginal) {
+                // Download All keeps the uploaded JAR whenever no selected-channel update exists.
+                blob = row.sourceFile;
+                name = displayUploadedFileName(row.sourceFile.name);
+              } else {
+                // Update rows always download the exact CurseForge file displayed in the client.
+                const expectedName = displayFileName(row);
+                blob = await downloadFileBlob(row);
+                name = sanitizeFileName(row.verifiedDownloadName || expectedName);
+                if (name.toLowerCase() !== expectedName.toLowerCase()) {
+                  throw new Error(t('downloadFileMismatch'));
+                }
+              }
+              const uniqueName = makeUniqueArchiveName(name, usedNames);
+              complete++;
+              setProgress((complete / rows.length) * 78, t('downloadingFiles', { current: complete, total: rows.length }));
+              return { name: uniqueName, blob, row };
+            } catch (error) {
+              failures.push({ row, reason: error && error.message ? error.message : t('downloadFailed') });
+              complete++;
+              setProgress((complete / rows.length) * 78, t('downloadingFiles', { current: complete, total: rows.length }));
+              return null;
+            }
+          });
+          const ready = prepared.filter(Boolean);
+          if (!ready.length) throw new Error(t('downloadAllFailed'));
+          const zipEntries = ready.map((item) => ({ name: item.name, blob: item.blob }));
+          setProgress(82, t('zipBuild', { count: ready.length }));
+          const blob = await buildStoredZip(zipEntries, (percent) => {
+            setProgress(82 + percent * 0.17, t('zipProgress', { percent: Math.round(percent) }));
+          });
+          saveBlob(blob, 'mods.zip');
+          setProgress(100, t('zipStart', { count: ready.length }));
+          setStatusKey('zipSuccess', { count: ready.length, failedCount: failures.length, skippedCount: 0 }, failures.length ? 'error' : 'success');
+        } catch (error) {
+          console.error('[ModScannerUpdater] ZIP creation failed:', error);
+          setStatus(error.message || t('zipFailure'), 'error');
+          setProgress(100, t('zipFailure'));
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      jarInput.addEventListener('change', (event) => selectFiles(event.target.files));
+      clearBtn.addEventListener('click', () => {
+        if (isBusy) return;
+        selectedFiles = []; successfulRows = []; unableRows = [];
+        renderPickedFiles(); hideStatus(); hideProgress(); resultsSection.classList.remove('show');
+        modList.replaceChildren(); currentList.replaceChildren(); errorList.replaceChildren();
+        $('updateCount').textContent = '0'; $('currentCount').textContent = '0'; $('unableCount').textContent = '0';
+        checkBtn.disabled = true; downloadAllBtn.disabled = true; downloadUpdatesBtn.disabled = true;
+      });
+      checkBtn.addEventListener('click', scanMods);
+      testBackendBtn.addEventListener('click', testBackend);
+      downloadAllBtn.addEventListener('click', () => downloadZip(false));
+      downloadUpdatesBtn.addEventListener('click', () => downloadZip(true));
+      uploadZone.addEventListener('dragover', (event) => { event.preventDefault(); uploadZone.classList.add('drag'); });
+      uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag'));
+      uploadZone.addEventListener('drop', (event) => {
+        event.preventDefault(); uploadZone.classList.remove('drag');
+        if (!isBusy && scanQueueStatus === 'idle') selectFiles(event.dataTransfer.files);
+      });
+
+      retryBackendBtn.addEventListener('click', async () => {
+        retryBackendBtn.disabled = true;
+        retryBackendBtn.textContent = t('retryingBackend');
+        try {
+          if (visitGrantToken && (!sessionActive || !sessionId)) {
+            const restored = await requireFreshSessionAfterExpiry();
+            if (!restored) throw new Error(t('sessionRecoveryFailed'));
+          } else if (sessionActive && sessionId) {
+            const opened = await connectSessionSocket();
+            if (opened && sessionSocket && sessionSocket.readyState === WebSocket.OPEN && sessionSocket.sessionReady) {
+              backendOperational = true;
+              captchaGate.classList.add('is-hidden');
+              await checkBackendHealth(true);
+            } else {
+              backendOperational = false;
+              showBackendUnavailable(t('backendUnavailableText'));
+              await checkBackendHealth(false);
+              if (sessionActive && (!sessionSocket || sessionSocket.readyState !== WebSocket.OPEN)) {
+                backendOperational = false;
+                showBackendUnavailable(t('backendUnavailableText'));
+              }
+            }
+          } else {
+            await checkBackendHealth(false);
+          }
+        } finally {
+          retryBackendBtn.disabled = false;
+          retryBackendBtn.textContent = t('retryBackend');
+        }
+      });
+      dismissBackendBtn.addEventListener('click', hideBackendUnavailable);
+
+      function randomBrandText(length) {
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let output = '';
+        for (let index = 0; index < length; index++) output += alphabet[Math.floor(Math.random() * alphabet.length)];
+        return output;
+      }
+      function pause(milliseconds) { return new Promise((resolve) => window.setTimeout(resolve, milliseconds)); }
+      async function runBrandTypingAnimation() {
+        const target = $('brandOwnerName');
+        if (!target || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          if (target) target.textContent = BRAND_FULL;
+          return;
+        }
+        while (true) {
+          target.textContent = BRAND_FULL;
+          await pause(2100);
+          for (let length = BRAND_FULL.length - 1; length >= BRAND_COMPACT.length; length--) {
+            target.textContent = length === BRAND_COMPACT.length ? BRAND_COMPACT : randomBrandText(length);
+            await pause(82);
+          }
+          target.textContent = BRAND_COMPACT;
+          await pause(1650);
+          for (let length = BRAND_COMPACT.length + 1; length < BRAND_FULL.length; length++) {
+            target.textContent = randomBrandText(length);
+            await pause(82);
+          }
+          target.textContent = BRAND_FULL;
+          await pause(1900);
+        }
+      }
+
+      rebuildProgressIntersectionObserver();
+      if (typeof ResizeObserver === 'function' && appBar) {
+        progressDockResizeObserver = new ResizeObserver(() => {
+          rebuildProgressIntersectionObserver();
+          scheduleProgressDockSync();
+        });
+        progressDockResizeObserver.observe(appBar);
+      }
+      window.addEventListener('scroll', scheduleProgressDockSync, { passive: true });
+      window.addEventListener('resize', () => {
+        rebuildProgressIntersectionObserver();
+        scheduleProgressDockSync();
+      }, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('scroll', scheduleProgressDockSync, { passive: true });
+        window.visualViewport.addEventListener('resize', scheduleProgressDockSync, { passive: true });
+      }
+      syncProgressDock();
+      renderPickedFiles();
+      runBrandTypingAnimation();
+      applyLanguage(currentLanguage);
+      $('langTh').addEventListener('click', () => applyLanguage('th'));
+      $('langEn').addEventListener('click', () => applyLanguage('en'));
+      document.addEventListener('DOMContentLoaded', () => {
+        window.setTimeout(() => $('loadingOverlay').classList.add('is-hidden'), 820);
+      }, { once: true });
+
+      window.onJarSentryCaptchaLoad = function onJarSentryCaptchaLoad() {
+        if (!window.hcaptcha || captchaWidgetId !== null) return;
+        if (!HCAPTCHA_SITEKEY || HCAPTCHA_SITEKEY.startsWith('REPLACE_WITH_')) {
+          setCaptchaState('captchaNeedSetup', 'error');
+          return;
+        }
+        try {
+          captchaWidgetId = window.hcaptcha.render('captchaWidget', {
+            sitekey: HCAPTCHA_SITEKEY,
+            theme: 'dark',
+            callback: (token) => createSessionFromCaptcha(token),
+            'expired-callback': () => { if (!sessionActive) setCaptchaState('captchaWaiting'); },
+            'error-callback': () => { if (!sessionActive) setCaptchaState('captchaChallengeError', 'error'); }
+          });
+        } catch (error) {
+          console.error('[ModScannerUpdater] Could not render CAPTCHA:', error);
+          setCaptchaState('captchaChallengeError', 'error');
+        }
+      };
+
+      // Check basic backend readiness automatically on every fresh page visit.
+      window.setTimeout(() => { checkBackendHealth(false); }, 300);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && sessionActive && (!sessionSocket || sessionSocket.readyState !== WebSocket.OPEN)) {
+          connectSessionSocket().catch((error) => {
+            console.warn('[ModScannerUpdater] WebSocket reconnect after page resume failed:', error && error.name ? error.name : 'NetworkError');
+          });
+        }
+      });
+    })();
+  </script>
+        <script src="https://js.hcaptcha.com/1/api.js?onload=onJarSentryCaptchaLoad&render=explicit" async defer></script>
+    </body>
+</html>
