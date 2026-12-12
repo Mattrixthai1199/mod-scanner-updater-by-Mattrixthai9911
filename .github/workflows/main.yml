@@ -1,0 +1,65 @@
+name: Public HTML to Web
+
+on: # Change to "master" if your default branch is master
+  workflow_dispatch:   # Allows manual trigger from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+env:
+  # =========================================================
+  # 👇 [EDIT HERE] Set the path to your target HTML file
+  # =========================================================
+  HTML_FILE_PATH: "./mod-scanner-updater-by-Mattrixthai9911.html"
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      # The live website URL will appear under the deploy job after completion
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare HTML file for deployment
+        run: |
+          if [ ! -f "$HTML_FILE_PATH" ]; then
+            echo "❌ Error: File not found at $HTML_FILE_PATH"
+            echo "💡 Please check the file path and case sensitivity."
+            exit 1
+          fi
+
+          # Stage files in /tmp/_site to prevent self-copy loops
+          rm -rf /tmp/_site
+          mkdir -p /tmp/_site
+
+          TARGET_DIR=$(dirname "$HTML_FILE_PATH")
+          cp -r "$TARGET_DIR"/. /tmp/_site/
+
+          # Remove hidden Git/GitHub directories from the published site
+          rm -rf /tmp/_site/.git /tmp/_site/.github
+
+          # Copy the target HTML file as index.html so it loads as the root page
+          cp "$HTML_FILE_PATH" /tmp/_site/index.html
+          echo "✅ Successfully prepared $HTML_FILE_PATH for deployment!"
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "/tmp/_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
