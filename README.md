@@ -44,7 +44,9 @@ Only `.jar` files are accepted. Unsupported files are skipped and reported.
 
 **Download All** creates a ZIP of the selected JAR files. If a compatible update
 is available, the updated file replaces that mod's original JAR in the bundle.
-Otherwise, the original JAR is retained.
+Otherwise, the original JAR is retained, including unmatched files. If downloading
+an available update fails, that file is skipped and reported; the original JAR is
+not substituted as a fallback.
 
 **Download Updates Only** creates a ZIP containing only files marked as having an
 available update. Original files without an update and files that could not be
@@ -73,9 +75,10 @@ The client version list currently covers Minecraft Java releases down to 1.20.1.
 
 - Original JAR files are read and fingerprinted in the browser; their contents are
   not uploaded to the backend for fingerprint matching.
-- After CAPTCHA verification, the client sends a session identifier and basic
-  device information to the backend. Scan requests also send the information
-  needed to look up matching mods and files.
+- After CAPTCHA verification, the client creates a backend session and includes
+  its session ID in protected requests. Scan requests send fingerprints and the
+  selected filters, not the original JAR contents. The backend may process
+  standard request metadata according to its hosting configuration.
 - The CurseForge API key and hCaptcha secret must be kept on the backend. Never
   put private credentials in this HTML file or other browser-delivered code.
 - The public hCaptcha site key and backend URL are client-side configuration.
@@ -90,6 +93,9 @@ session, device, and request data.
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── Deploy.yml
 ├── mod-scanner-updater-by-Mattrixthai9911.html
 └── README.md
 ```
@@ -97,6 +103,8 @@ session, device, and request data.
 The HTML file contains the interface, styling, Thai and English text, fingerprint
 and scan logic, backend integration, download handling, and ZIP generation. This
 repository does not currently include a separate build system or package manifest.
+The GitHub Actions workflow can be manually triggered to publish the HTML client
+to GitHub Pages.
 
 ## Configuration
 
@@ -120,10 +128,10 @@ including CAPTCHA/session verification, queue management, fingerprint matching,
 CurseForge API requests, and download assistance. Backend and Redis availability
 are required for the corresponding features.
 
-The exact backend endpoints and deployment configuration are not included in this
-repository. Configure the backend to validate sessions and CAPTCHA tokens, apply
-request limits, handle provider errors, and keep private API credentials out of
-client responses.
+This repository contains the frontend's API requests, but not the backend request
+handlers or server-side configuration. The backend should validate sessions and
+CAPTCHA tokens, apply request limits, handle provider errors, and keep private API
+credentials out of client responses.
 
 ## Troubleshooting
 
