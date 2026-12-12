@@ -113,44 +113,6 @@ the hCaptcha allowed domains and backend CORS policy to include the frontend
 origin. The matching hCaptcha secret, CurseForge API key, Redis credentials, and
 other private values belong in backend configuration only.
 
-## Run Locally
-
-This is a static HTML client. A local HTTP server is recommended instead of
-opening the file directly with a `file://` URL.
-
-With Python:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then open:
-
-```text
-http://localhost:8080/mod-scanner-updater-by-Mattrixthai9911.html
-```
-
-The client still requires a reachable backend, valid hCaptcha configuration, and
-appropriate CORS settings. Local functionality that depends on those services
-will not work until they are configured.
-
-## Deployment
-
-The HTML client can be hosted on a static hosting service or web server. Before
-deploying:
-
-1. Configure the production `BACKEND_BASE_URL`.
-2. Configure the public hCaptcha site key and allowed frontend domains.
-3. Configure the backend's matching hCaptcha secret and CurseForge API key as
-   server-side secrets.
-4. Allow the frontend origin in backend CORS settings.
-5. Use HTTPS.
-6. Test CAPTCHA verification, backend health, scanning, and both download modes
-   from the deployed site.
-
-Do not commit API keys, secrets, credential-bearing Redis URLs, or production
-environment files containing secrets.
-
 ## Backend Dependencies
 
 The frontend expects a separately deployed backend to handle protected operations,
